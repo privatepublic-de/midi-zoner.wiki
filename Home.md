@@ -1,6 +1,8 @@
 # midi-zoner Manual
 
--- work in progress --
+My main motive to start programming "midi-zoner": I wanted to interact and perform with my MIDI gear without the hassle of starting a big and bloated DAW to distribute my master keyboard to multiple destinations. And neither did I like to fiddle around with tiny 16-character LCD screens to configure mentioned master keyboard for multiple zones and channels.
+
+So here we are. Simple and unbloated "midi-zoner".
 
 ## Application window
 
@@ -18,7 +20,9 @@ The configuration bar is always on top of the window.
 - `In:` – Select the MIDI input device and input channel. Messages from this device and channel are distributed to all zones.
 - `Clock:` – midi-zoner's arpeggiators need a clock signal to synchronize to. Select the MIDI device which is providing MIDI clock and start/stop messages.
 
-  If you don't have an external device providing clock signals `Clock` can be set to "INTERNAL". Then midi-zoner will generate clock signals with the given `BPM` (Beats per minute). `Start` starts the internal clock generation and the arpeggiators. If you want to send this clock and start/stop signals to the MIDI output devices of each zone, check the `Send clock` option. The "BPM", "Start" and "Send clock" controls are disabled if an external `Clock` device is selected.
+  If you don't have an external device providing clock signals `Clock` can be set to "INTERNAL". Then midi-zoner will generate clock signals with the given `BPM` (Beats per minute). `Start` starts the internal clock generation and the arpeggiators. If you want to send this clock and start/stop signals to the MIDI output devices of each zone, check the `Send clock` option. Beware: The "INTERNAL" clock setting is not the most stable clock source for your MIDI devices.
+
+  The "BPM", "Start" and "Send clock" controls are disabled if an external `Clock` device is selected.
 
 On the left- and right-hand side of the configutation bar are several tool buttons:
 
