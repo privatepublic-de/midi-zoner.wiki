@@ -52,7 +52,7 @@ Add a new zone with the `+` button at the end of the zones list.
 
 - `select MIDI output`
 
-  Select the target MIDI output device for the zone with this drop-down menu. The number buttons right to the drop-down menu select your targeted MIDI channel.
+  Select the target MIDI output device for the zone with this drop-down menu. The number buttons at the right of the drop-down menu select your targeted MIDI channel.
 
 - `R` – "Receive". Turn this button off and the zone will not receive any MIDI data. You can for example temporarely mute a zone with turning off "Receive". You can turn on "Receive" for all zones in the configuration bar.
 - `S` – "Solo". Only this zone will receive MIDI data. All other zones are muted (`R` set to off). You can "solo" multiple zones and you can turn off "Solo" for all zones in the configuration bar.
