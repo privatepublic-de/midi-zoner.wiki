@@ -34,7 +34,7 @@ On the left- and right-hand side of the configutation bar are several tool butto
 - `S` – turns off "Solo" mode of all zones
 - `H` – turns off arpeggiator Hold in all zones
 - ![Palette](images/icon-palette.png) – the palette button shuffles the background color of every existing zone
-- `Panic` – sends "All notes off" MIDI messages to all to all MIDI output devices. Use this if you experience 'hanging notes'.
+- `Panic` – sends "All notes off" MIDI messages to all to all MIDI output devices. Use this if you experience "hanging notes" on connected devices.
 
 ## Zones
 
@@ -99,9 +99,11 @@ With the `Arp`-button you can enable the arpeggiator for a zone. If enabled, the
 
 Caution: If the arpeggiator is enabled, played notes are displayed as black rectangles. Only currently played notes of the arpeggio are highlighted. To hear the arpeggio notes, the external clock device must send MIDI start and clock events. If you are using the internal clock generator, the `Start` button must be pressed. See: [Configuration bar](#configuration-bar)
 
-- `Hold` – With "Hold" enabled, the arpeggiated notes are held, even if you let go of the keys.
+- `Hold` – With "Hold" enabled, the arpeggiated notes are latched, even if you let go of the keys.
 
   Every time you start pressing a new chord (after leaving all keys), the arpeggiator notes are set to the new notes.
+
+  You can use "Hold" to set an arpeggiator as accompaniment for playing on other zones. Enable "Hold" and enter your accompaniment notes on the keyboard. Then turn off "Receive MIDI" (`R` button). Now you can play on all other enabled zones without affecting the latched arpeggio on this zone.
 
 - `[UP] Direction` – Select the arpeggio direction.
 
