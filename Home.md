@@ -11,6 +11,8 @@ So here we are. Simple and unbloated "midi-zoner".
 The midi-zoner application window consists of two main areas the "configuration bar" on the top and several "zones" underneath.
 Each zone is distributing MIDI events to a specific output device and channel. A zone can be configured with note ranges (e.g. C3-C5) and event filters. And each zone can have an arpeggiator playing the notes in configurable order, speed and rhythms.
 
+Change the display size: If you want to zoom or shrink the display size you can use the same keyboard shortcuts as in web-browsers. `Ctrl-Plus` to zoom in, `Ctrl-Minus` to zoom out and `Ctrl-0` for default size (respectively `cmd` instead of `ctrl` on Mac devices). These settings are also available in the application menu bar. On Windows devices you can open the menu bar by pressing the `Alt`-key. There you'll also find the "Help" menu with "Version/About" information and to open this documentation.
+
 ## Configuration Bar
 
 ![Configuration bar](images/configuration-bar.png)
@@ -20,7 +22,9 @@ The configuration bar is always on top of the window.
 - `In:` – Select the MIDI input device and input channel. Messages from this device and channel are distributed to all zones.
 - `Clock:` – midi-zoner's arpeggiators need a clock signal to synchronize to. Select the MIDI device which is providing MIDI clock and start/stop messages.
 
-  If you don't have an external device providing clock signals `Clock` can be set to "INTERNAL". Then midi-zoner will generate clock signals with the given `BPM` (Beats per minute). `Start` starts the internal clock generation and the arpeggiators. If you want to send this clock and start/stop signals to the MIDI output devices of each zone, check the `Send clock` option. Beware: The "INTERNAL" clock setting is not the most stable clock source for your MIDI devices.
+  If you don't have an external device providing clock signals `Clock` can be set to "INTERNAL". Then midi-zoner will generate clock signals with the given `BPM` (Beats per minute). `Start` starts the internal clock generation and the arpeggiators. You can also start the internal clock generator by pressing the spacebar on your keyboard.
+
+  If you want to send this clock and start/stop signals to the MIDI output devices of each zone, check the `Send clock` option. Beware: The "INTERNAL" clock setting is not the most stable clock source for your MIDI devices.
 
   The "BPM", "Start" and "Send clock" controls are disabled if an external `Clock` device is selected.
 
