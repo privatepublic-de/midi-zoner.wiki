@@ -2,33 +2,35 @@
 
 My main motive to start programming "midi-zoner": I wanted to interact and perform with my MIDI gear without the hassle of starting a big and bloated DAW to distribute my master keyboard to multiple destinations. And neither did I like to fiddle around with tiny 16-character LCD screens to configure mentioned master keyboard for multiple zones and channels.
 
-So here we are. Simple and unbloated "midi-zoner".
+So here we are. The hopefully simple and unbloated "midi-zoner".
 
 ## Application window
 
 ![A midi-zoner session with three zones](images/session-3-zones.png)
 
-The midi-zoner application window consists of two main areas the "configuration bar" on the top and several "zones" underneath.
-Each zone is distributing MIDI events to a specific output device and channel. A zone can be configured with note ranges (e.g. C3-C5) and event filters. And each zone can have an arpeggiator playing the notes in configurable order, speed and rhythms.
+The midi-zoner application window consists of two main areas: the "configuration bar" at the top and several "zones" underneath.
+Each zone is distributing MIDI events to a specific output device and channel. A zone can be configured with note ranges (e.g. C3-C5) and event filters. And each zone can have an arpeggiator playing the notes in configurable order, speed and rhythm.
 
-Change the display size: If you want to zoom or shrink the display size you can use the same keyboard shortcuts as in web-browsers. `Ctrl-Plus` to zoom in, `Ctrl-Minus` to zoom out and `Ctrl-0` for default size (respectively `cmd` instead of `ctrl` on Mac devices). These settings are also available in the application menu bar. On Windows devices you can open the menu bar by pressing the `Alt`-key. There you'll also find the "Help" menu with "Version/About" information and to open this documentation.
+To change the display size you can use the same keyboard shortcuts as in web-browsers. `Ctrl-Plus` to zoom in, `Ctrl-Minus` to zoom out and `Ctrl-0` for default size (respectively `cmd` instead of `ctrl` on Mac devices). These settings are also available in the application menu bar. On Windows devices you can open the menu bar by pressing the `Alt`-key. There you'll also find the "Help" menu to open this documentation and "Version/About" information.
 
 ## Configuration Bar
 
 ![Configuration bar](images/configuration-bar.png)
 
-The configuration bar is always on top of the window.
+The configuration bar is always at the top of the window.
 
 - `In:` – Select the MIDI input device and input channel. Messages from this device and channel are distributed to all zones.
 - `Clock:` – midi-zoner's arpeggiators need a clock signal to synchronize to. Select the MIDI device which is providing MIDI clock and start/stop messages.
 
-  If you don't have an external device providing clock signals `Clock` can be set to "INTERNAL". Then midi-zoner will generate clock signals with the given `BPM` (Beats per minute). `Start` starts the internal clock generation and the arpeggiators. You can also start the internal clock generator by pressing the spacebar on your keyboard.
+  If you don't have an external device providing clock signals `Clock` can be set to "INTERNAL". Then midi-zoner will generate clock signals with the given `BPM` (beats per minute). `Start` starts the internal clock generation and the arpeggiators. You can also start the internal clock generator by pressing the spacebar on your keyboard.
 
   If you want to send this clock and start/stop signals to the MIDI output devices of each zone, check the `Send clock` option. Beware: The "INTERNAL" clock setting is not the most stable clock source for your MIDI devices.
 
-  The "BPM", "Start" and "Send clock" controls are disabled if an external `Clock` device is selected.
+  The internal "BPM", "Start" and "Send clock" controls are disabled if an external `Clock` device is selected.
 
-On the left- and right-hand side of the configutation bar are several tool buttons:
+Every time a change of available MIDI devices is detected (e.g. you plugged in or unplugged an USB-MIDI device) the device selection drop-down menus flash for a view seconds to indicate the change.
+
+On the left- and right-hand side of the configuration bar are several tool buttons:
 
 - `R` – sets all zones to "Receive MIDI on"
 - `S` – turns off "Solo" mode of all zones
@@ -38,7 +40,7 @@ On the left- and right-hand side of the configutation bar are several tool butto
 
 ## Zones
 
-A zone defines an output target for incoming MIDI events. Zones can be limited to specific note ranges and can filter unwanted MIDI events like mod-wheel or program change.
+A zone defines an output target for incoming MIDI events. Zones can be limited to specific note ranges and can filter unwanted MIDI events like mod wheel or program change.
 
 You can have as many zones as you see fit for your setup.
 
@@ -128,12 +130,12 @@ When the arpeggiator is running, a marker jumps over the currently played steps.
 
 #### Euclidian pattern generation
 
-To produce interesting rhythmic patterns and even polyrhythms with multiple zones and arpeggiators, you can use the euclidian pattern generator. Click the gear button right to the pattern to open the pattern generator.
+To produce interesting rhythmic patterns and even polyrhythms with multiple zones and arpeggiators, you can use the euclidian pattern generator. Click the gear button to the right of the pattern to open the pattern generator.
 
 ![Pattern generator](images/arp-euclidian.png)
 
-You can generate an [euclidian pattern](https://en.wikipedia.org/wiki/Euclidean_rhythm) by entering how many steps should occur in a total number of steps. Best results come from odd numbers in larger even numbers. Try something like 7 in 12. The first number has always to be smaller than the second (greates common divisor). Pressing "OK" generates a new pattern out of the given numbers.
+You can generate an [euclidian pattern](https://en.wikipedia.org/wiki/Euclidean_rhythm) by entering how many steps should occur in a total number of steps. Best results come from odd numbers in larger even numbers. Try something like 7 in 12. The first number has always to be smaller than the second (it's a greatest common divisor calculation). Pressing "OK" generates a new pattern out of the given numbers.
 
 You can shift your pattern (generated or entered manually) one step to the left or right with the < arrow > buttons.
 
-You can also use the pattern generator, to have longer or shorter pattern lengths than the default 8. Open the generator and enter something like "24 in 24" or "3" in "3" to get longer or shorter patterns.
+You can also use the pattern generator, to have longer or shorter pattern lengths than the default 8. Open the generator and enter something like "24 in 24" or "3 in 3" to get longer or shorter patterns.
