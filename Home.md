@@ -11,7 +11,7 @@ Each zone is distributing MIDI events to a specific output device and channel. A
 
 ## Configuration Bar
 
-![Configuration bar](images/configurations-bar.png)
+![Configuration bar](images/configuration-bar.png)
 
 The configuration bar is always on top of the window.
 
