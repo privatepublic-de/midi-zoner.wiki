@@ -59,9 +59,11 @@ Double click on the range bar to reset the note range to all notes.
 
 ### Settings
 
-The zone settings block is only displayed when you touch the zone block with your mouse.
+The zone settings block is only displayed when you touch the zone with your mouse.
 
-- `Arp` – Turns on the arpeggiator for this zone (see below).
+![Zone settings](images/zone-settings.png)
+
+- `Arp` – Enable the arpeggiator for this zone (see: [Arpeggiator](#arpeggiator) ).
 - `Oct` – Transpose the output of this zones by octaves up or down
 - `Mod` – Transfer MIDI "Mod wheel" events
 - `AT > Mod` – Convert "After touch" events (aka. "Channel pressure") to "Mod wheel" events. Handy, if the targeted device doesn't interpret channel pressure.
@@ -75,8 +77,53 @@ The zone settings block is only displayed when you touch the zone block with you
 
 ### Tool buttons
 
-On the top right corner are three tool buttons for this zone:
+On the top right corner are three tool buttons:
 
 - ![Palette](images/icon-palette.png) – the palette button shuffles the background color of this zone
-- ![Drag zone](images/icon-drag.png) – grab this button to drag this zone to another position in the zone list
-- `X` – remove this zone
+- ![Drag zone](images/icon-drag.png) – grab this button to drag the zone to another position in the zone list
+- `X` – remove the zone
+
+## Arpeggiator
+
+With the `Arp`-button you can enable the arpeggiator for a zone. If enabled, the arpeggiator options are opened below the arp button.
+
+![Arpeggiator enabled](images/arpeggiator.png)
+
+Caution: If the arpeggiator is enabled, played notes are displayed as black rectangles. Only currently played notes of the arpeggio are highlighted. To hear the arpeggio notes, the external clock device must send MIDI start and clock events. If you are using the internal clock generator, the `Start` button must be pressed. See: [Configuration bar](#configuration-bar)
+
+- `Hold` – With "Hold" enabled, the arpeggiated notes are held, even if you let go of the keys.
+
+  Every time you start pressing a new chord (after leaving all keys), the arpeggiator notes are set to the new notes.
+
+- `[UP] Direction` – Select the arpeggio direction.
+
+  Possible values are: UP, DOWN, UP / DOWN, RANDOM, ORDER. "ORDER" means "play in the same order the keys were pressed".
+
+- `[1/4 Note] Note value` – Select the note value for the arpeggio.
+- `Octs` – Span the arpeggio over multiple octaves.
+- `Repeat` – Repeat every single note (double strike).
+- `Len` – The hold length of the note in percent.
+
+  E.g. 100% means a 1/4 note is held down for the whole 1/4-note length, 33% is only a third of the length.
+
+- `Prob` – Probabilty of each arpeggio note to be played in percent (100% = every note is always played).
+
+### Arpeggiator Pattern
+
+![Arp pattern](images/arp-pattern.png)
+
+Edit the arpeggiator play pattern with the dots in the pattern bar. The default pattern is 8 steps with every step turned on. Click on a single step to toggle it.
+
+When the arpeggiator is running, a marker jumps over the currently played steps.
+
+#### Euclidian pattern generation
+
+To produce interesting rhythmic patterns and even polyrhythms with multiple zones and arpeggiators, you can use the euclidian pattern generator. Click the gear button right to the pattern to open the pattern generator.
+
+![Pattern generator](images/arp-euclidian.png)
+
+You can generate an [euclidian pattern](https://en.wikipedia.org/wiki/Euclidean_rhythm) by entering how many steps should occur in a total number of steps. Best results come from odd numbers in larger even numbers. Try something like 7 in 12. The first number has always to be smaller than the second (greates common divisor). Pressing "OK" generates a new pattern out of the given numbers.
+
+You can shift your pattern (generated or entered manually) one step to the left or right with the < arrow > buttons.
+
+You can also use the pattern generator, to have longer or shorter pattern lengths than the default 8. Open the generator and enter something like "24 in 24" or "3" in "3" to get longer or shorter patterns.
