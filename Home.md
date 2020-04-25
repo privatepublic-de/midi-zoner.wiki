@@ -29,7 +29,7 @@ On the left- and right-hand side of the configutation bar are several tool butto
 - `R` – sets all zones to "Receive MIDI on"
 - `S` – turns off "Solo" mode of all zones
 - `H` – turns off arpeggiator Hold in all zones
-- ![Palette](images/icon-palette.png) – the palette button shuffles the background color of each zone
+- ![Palette](images/icon-palette.png) – the palette button shuffles the background color of every existing zone
 - `Panic` – sends "All notes off" MIDI messages to all to all MIDI output devices. Use this if you experience 'hanging notes'.
 
 ## Zones
@@ -68,7 +68,7 @@ The zone settings block is only displayed when you touch the zone with your mous
 ![Zone settings](images/zone-settings.png)
 
 - `Arp` – Enable the arpeggiator for this zone (see: [Arpeggiator](#arpeggiator) ).
-- `Oct` – Transpose the output of this zones by octaves up or down
+- `Oct` – Transpose the output of the zone by octaves up or down
 - `Mod` – Transfer MIDI "Mod wheel" events
 - `AT > Mod` – Convert "After touch" events (aka. "Channel pressure") to "Mod wheel" events. Handy, if the targeted device doesn't interpret channel pressure.
 - `Pedal` – Transfer "Sustain pedal" events
