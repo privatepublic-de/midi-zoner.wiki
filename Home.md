@@ -89,7 +89,7 @@ The zone settings block is only displayed when you touch the zone with your mous
 
 On the top right corner are three tool buttons:
 
-- ![Palette](images/icon-palette.png) – the palette button shuffles the background color of this zone
+- ![Palette](images/icon-palette.png) – the palette button lets you select the background color of this zone
 - ![Drag zone](images/icon-drag.png) – grab this button to drag the zone to another position in the zone list
 - `X` – remove the zone
 
