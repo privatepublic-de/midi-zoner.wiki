@@ -59,9 +59,9 @@ Add a new zone with the `+` button at the end of the zones list. A newly created
 
 ### Note range
 
-The rounded bar in the middle of a zone represents the active MIDI note range for this zone. The numbered vertical lines represent octaves. Notes played are displayed as white rectangles inside the range bar.
+The rounded bar in the middle of a zone shows the active MIDI note range for this zone. The numbered vertical lines represent octaves. Notes played are displayed as white rectangles inside the range bar.
 
-To set a range, start moving with the mouse over the range bar. The mouse cursor catches the left or right edge of the range, whichever edge you were nearer to. Leave and re-enter the bar with the mouse if you want to catch the other edge.
+To set a range, start moving with the mouse over the range bar. On the upper half of the range bar the mouse cursor catches the left edge of the range and on the lower half it catches the right edge.
 
 Move your mouse as long as you hit the wanted note and click to set it.
 
