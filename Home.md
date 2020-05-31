@@ -35,7 +35,7 @@ On the left- and right-hand side of the configuration bar are several tool butto
 - `R` – sets all zones to "Receive MIDI on"
 - `S` – turns off "Solo" mode of all zones
 - `H` – turns off arpeggiator Hold in all zones
-- ![Palette](images/icon-palette.png) – the palette button shuffles the background color of every existing zone
+- <img src="images/ic_palette_24px.svg" height="18"/> – the palette button shuffles the background color of every existing zone
 - `Panic` – sends "All notes off" MIDI messages to all to all MIDI output devices. Use this if you experience "hanging notes" on connected devices.
 
 ## Zones
@@ -44,7 +44,7 @@ A zone defines an output target for incoming MIDI events. Zones can be limited t
 
 You can have as many zones as you see fit for your setup.
 
-Add a new zone with the `+` button at the end of the zones list. A newly created zone will have a randomly generated background color.
+Add a new zone with the <img src="images/ic_add_24px.svg" height="18"/> button at the end of the zones list. A newly created zone will have a randomly generated background color.
 
 ![A single zone](images/single-zone.png)
 
@@ -89,9 +89,9 @@ The zone settings block is only displayed when you touch the zone with your mous
 
 On the top right corner are three tool buttons:
 
-- ![Palette](images/icon-palette.png) – the palette button lets you select the background color of this zone
-- ![Drag zone](images/icon-drag.png) – grab this button to drag the zone to another position in the zone list
-- `X` – remove the zone
+- <img src="images/ic_palette_24px.svg" height="18"/> – the palette button lets you select the background color of this zone
+- <img src="images/ic_import_export_24px.svg" height="18"/> – grab this button to drag the zone to another position in the zone list
+- <img src="images/ic_cancel_24px.svg" height="18"/> – remove the zone
 
 ## Arpeggiator
 
@@ -130,7 +130,7 @@ When the arpeggiator is running, a marker jumps over the currently played steps.
 
 #### Euclidian pattern generation
 
-To produce interesting rhythmic patterns and even polyrhythms with multiple zones and arpeggiators, you can use the euclidian pattern generator. Click the gear button to the right of the pattern to open the pattern generator.
+To produce interesting rhythmic patterns and even polyrhythms with multiple zones and arpeggiators, you can use the euclidian pattern generator. Click the gear button <img src="images/ic_settings_24px.svg" height="18"/> to the right of the pattern to open the pattern generator.
 
 ![Pattern generator](images/arp-euclidian.png)
 
