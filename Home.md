@@ -6,7 +6,7 @@ So here we are. The hopefully simple and unbloated "midi-zoner".
 
 ## Application window
 
-![A midi-zoner session with three zones](images/session-3-zones.png)
+![A midi-zoner session with four zones](images/scr/mz-full-dark.png)
 
 The midi-zoner application window consists of two main areas: the "configuration bar" at the top and several "zones" underneath.
 Each zone is distributing MIDI events to a specific output device and channel. A zone can be configured with note ranges (e.g. C3-C5) and event filters. And each zone can have an arpeggiator playing the notes in configurable order, speed and rhythm.
@@ -15,12 +15,14 @@ To change the display size you can use the same keyboard shortcuts as in web-bro
 
 ## Configuration Bar
 
-![Configuration bar](images/configuration-bar.png)
+![Configuration bar](images/scr/toolbar.png)
 
 The configuration bar is always at the top of the window.
 
+### MIDI Input and Clock
+
 - `In:` – Select the MIDI input device and input channel. Messages from this device and channel are distributed to all zones.
-- `Clock:` – midi-zoner's arpeggiators need a clock signal to synchronize to. Select the MIDI device which is providing MIDI clock and start/stop messages.
+- `Clock:` – Select the MIDI device which is providing MIDI clock and start/stop messages. midi-zoner's arpeggiators need a clock signal to synchronize to.
 
   If you don't have an external device providing clock signals `Clock` can be set to "INTERNAL". Then midi-zoner will generate clock signals with the given `BPM` (beats per minute). `Start` starts the internal clock generation and the arpeggiators. You can also start the internal clock generator by pressing the spacebar on your keyboard.
 
@@ -30,13 +32,24 @@ The configuration bar is always at the top of the window.
 
 Every time a change of available MIDI devices is detected (e.g. you plugged in or unplugged an USB-MIDI device) the device selection drop-down menus flash for a view seconds to indicate the change.
 
-On the left- and right-hand side of the configuration bar are several tool buttons:
+### Tool buttons
 
+Left controls
+
+- <img src="images/ic_folder_open_24px.svg" height="18"/> / <img src="images/ic_save_24px.svg" height="18"/> – load/save zones (see [Load and Save scenes](#load-and-save-scenes))
 - `R` – sets all zones to "Receive MIDI on"
 - `S` – turns off "Solo" mode of all zones
 - `H` – turns off arpeggiator Hold in all zones
-- <img src="images/ic_palette_24px.svg" height="18"/> – the palette button shuffles the background color of every existing zone
+
+Right controls
+
+- <img src="images/ic_brightness_6_24px.svg" height="18"/> – toggle dark/light display mode (see image below)
+- <img src="images/ic_palette_24px.svg" height="18"/> – shuffles the background colors of all zones
 - `Panic` – sends "All notes off" MIDI messages to all to all MIDI output devices. Use this if you experience "hanging notes" on connected devices.
+
+![Dark and light display mode](images/scr/mz-dark-vs-bright.png)
+
+_Dark and light display mode_
 
 ## Zones
 
@@ -46,7 +59,7 @@ You can have as many zones as you see fit for your setup.
 
 Add a new zone with the <img src="images/ic_add_24px.svg" height="18"/> button at the end of the zones list. A newly created zone will have a randomly generated background color.
 
-![A single zone](images/single-zone.png)
+![A single zone](images/scr/single-zone.png)
 
 ### Zone input configuration
 
@@ -56,6 +69,15 @@ Add a new zone with the <img src="images/ic_add_24px.svg" height="18"/> button a
 
 - `R` – "Receive". Turn this button off and the zone will not receive any MIDI data. You can for example temporarely mute a zone with turning off "Receive". You can turn on "Receive" for all zones in the configuration bar. If a zone's receive is turned off (and arpeggiator "Hold" is not on) it will be displayed grayed out to indicate, that it wont make any sounds.
 - `S` – "Solo". Only this zone will receive MIDI data. All other zones are muted (`R` set to off). You can "solo" multiple zones and you can turn off "Solo" for all zones in the configuration bar.
+
+### Tool buttons
+
+On the top right corner are three tool buttons:
+
+- <img src="images/ic_tune_24px.svg" height="18"/> – show/hide controllers (see: [CC Controllers](#CC-controllers) )
+- <img src="images/ic_palette_24px.svg" height="18"/> – the palette button lets you select the background color of this zone
+- <img src="images/ic_import_export_24px.svg" height="18"/> – grab this button to drag the zone to another position in the zone list
+- <img src="images/ic_cancel_24px.svg" height="18"/> – remove the zone
 
 ### Note range
 
@@ -71,7 +93,7 @@ Double click on the range bar to reset the note range to all notes.
 
 The zone settings block is only displayed when you touch the zone with your mouse.
 
-![Zone settings](images/zone-settings.png)
+![Zone settings](images/scr/zone-settings.png)
 
 - `Arp` – Enable the arpeggiator for this zone (see: [Arpeggiator](#arpeggiator) ).
 - `Oct` – Transpose the output of the zone by octaves up or down
@@ -85,19 +107,11 @@ The zone settings block is only displayed when you touch the zone with your mous
 
   The input field right to the `PRGM` filter button can send specific program numbers to the target device. Enter a number (1-128) or press the increment/decrement buttons.
 
-### Tool buttons
-
-On the top right corner are three tool buttons:
-
-- <img src="images/ic_palette_24px.svg" height="18"/> – the palette button lets you select the background color of this zone
-- <img src="images/ic_import_export_24px.svg" height="18"/> – grab this button to drag the zone to another position in the zone list
-- <img src="images/ic_cancel_24px.svg" height="18"/> – remove the zone
-
 ## Arpeggiator
 
 With the `Arp`-button you can enable the arpeggiator for a zone. If enabled, the arpeggiator options are opened below the arp button.
 
-![Arpeggiator enabled](images/arpeggiator.png)
+![Arpeggiator enabled](images/scr/arp.png)
 
 Caution: If the arpeggiator is enabled, played notes are displayed as black rectangles. Only currently played notes of the arpeggio are highlighted. To hear the arpeggio notes, the external clock device must send MIDI start and clock events. If you are using the internal clock generator, the `Start` button must be pressed. See: [Configuration bar](#configuration-bar)
 
@@ -122,7 +136,7 @@ Caution: If the arpeggiator is enabled, played notes are displayed as black rect
 
 ### Arpeggiator Pattern
 
-![Arp pattern](images/arp-pattern.png)
+![Arp pattern](images/scr/arp-pattern.png)
 
 Edit the arpeggiator play pattern with the dots in the pattern bar. The default pattern is 8 steps with every step turned on. Click on a single step to toggle it.
 
@@ -132,10 +146,61 @@ When the arpeggiator is running, a marker jumps over the currently played steps.
 
 To produce interesting rhythmic patterns and even polyrhythms with multiple zones and arpeggiators, you can use the euclidian pattern generator. Click the gear button <img src="images/ic_settings_24px.svg" height="18"/> to the right of the pattern to open the pattern generator.
 
-![Pattern generator](images/arp-euclidian.png)
+![Pattern generator](images/scr/arp-pattern-gen.png)
 
 You can generate an [euclidian pattern](https://en.wikipedia.org/wiki/Euclidean_rhythm) by entering how many steps should occur in a total number of steps. Best results come from odd numbers in larger even numbers. Try something like 7 in 12. The first number has always to be smaller than the second (it's a greatest common divisor calculation). Pressing "OK" generates a new pattern out of the given numbers.
 
 You can shift your pattern (generated or entered manually) one step to the left or right with the < arrow > buttons.
 
 You can also use the pattern generator, to have longer or shorter pattern lengths than the default 8. Open the generator and enter something like "24 in 24" or "3 in 3" to get longer or shorter patterns.
+
+## CC controllers
+
+You can configure custom controllers to send MIDI CC message to your connected device for every zone. Open the controllers with the zone's <img src="images/ic_tune_24px.svg" width="18"/> toolbar button.
+
+![A zone with many controllers](images/scr/mz-controllers.png)
+
+_A zone with many controllers_
+
+The default controllers are "Volume" (CC #7) and "Wheel" (CC #1).
+
+- Click and drag to change the controller values
+- <img src="images/ic_add_24px.svg" width="18"/> – add a new controller
+- <img src="images/ic_send_24px.svg" width="18"/> – immediately send all current controller values to the MIDI device
+
+### Edit controllers
+
+![Controller editing](images/scr/controller-edit.png)
+
+_Controller toolbar visible on hover_
+
+- Click on a controller's name to change it
+- Click the lower number to change the CC controller number
+- The controller toolbar (visble only while hovering below the controller number with your mouse) let's you
+  - ← / → – Move the controller left or right
+  - <img src="images/ic_cancel_24px.svg" width="12"> – Remove the controller
+  - `bi/uni-pol` – Toggle the controller between uni- or bipolar display. "Bipolar" means, that the "0" value is at the center position, to the left are negative values (0 ... -64) and to the right positive values (0 ... 63). The CC values sent via MIDI are always 0-127 with "64" representing "0" on a bipolar controller.
+
+## Load and Save Scenes
+
+Use the <img src="images/ic_folder_open_24px.svg" width="18"/> and <img src="images/ic_save_24px.svg" width="18"/> buttons in the [configuration bar](#configuration-bar) to save and load your zone arrangements (aka. "scenes").
+
+### Save
+
+![](images/scr/save.png)
+
+Enter a name and click "Save" to save your current window content as a new scene.
+
+Alternatively you can click on any of the already exisiting scenes to overwrite it.
+
+Use the bin button <img src="images/ic_delete_24px.svg" width="18"/> to delete an existing scene.
+
+### Load
+
+![](images/scr/load.png)
+
+Click on the scene you want to load. Caution: This will overwrite the current zone configuration in your window.
+
+Use the <img src="images/ic_add_24px.svg" width="18"/> "add" button to not replace but _add_ the scene to your window content.
+
+Use the bin button <img src="images/ic_delete_24px.svg" width="18"/> to delete an existing scene.
