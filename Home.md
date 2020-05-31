@@ -9,7 +9,7 @@ So here we are. The hopefully simple and unbloated "midi-zoner".
 ![A midi-zoner session with four zones](images/scr/mz-full-dark.png)
 
 The midi-zoner application window consists of two main areas: the "configuration bar" at the top and several "zones" underneath.
-Each zone is distributing MIDI events to a specific output device and channel. A zone can be configured with note ranges (e.g. C3-C5) and event filters. And each zone can have an arpeggiator playing the notes in configurable order, speed and rhythm.
+Each zone is distributing MIDI events to a specific output device and channel. A zone can be configured with note ranges (e.g. C3-C5), event filters and MIDI CC controllers. And each zone can have an arpeggiator playing the notes in configurable order, speed and rhythm.
 
 To change the display size you can use the same keyboard shortcuts as in web-browsers. `Ctrl-Plus` to zoom in, `Ctrl-Minus` to zoom out and `Ctrl-0` for default size (respectively `cmd` instead of `ctrl` on Mac devices). These settings are also available in the application menu bar. On Windows devices you can open the menu bar by pressing the `Alt`-key. There you'll also find the "Help" menu to open this documentation and "Version/About" information.
 
