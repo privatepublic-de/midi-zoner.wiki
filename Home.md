@@ -47,8 +47,7 @@ Right controls
 - <img src="images/ic_palette_24px.svg" height="18"/> – shuffles the background colors of all zones
 - `Panic` – sends "All notes off" MIDI messages to all to all MIDI output devices. Use this if you experience "hanging notes" on connected devices.
 
-![Dark and light display mode](images/scr/mz-dark-vs-bright.png)
-
+![Dark and light display mode](images/scr/mz-dark-vs-bright.png)\
 _Dark and light display mode_
 
 ## Zones
@@ -158,8 +157,7 @@ You can also use the pattern generator, to have longer or shorter pattern length
 
 You can configure custom controllers to send MIDI CC message to your connected device for every zone. Open the controllers with the zone's <img src="images/ic_tune_24px.svg" width="18"/> toolbar button.
 
-![A zone with many controllers](images/scr/mz-controllers.png)
-
+![A zone with many controllers](images/scr/mz-controllers.png)\
 _A zone with many controllers_
 
 The default controllers are "Volume" (CC #7) and "Wheel" (CC #1).
@@ -170,8 +168,7 @@ The default controllers are "Volume" (CC #7) and "Wheel" (CC #1).
 
 ### Edit controllers
 
-![Controller editing](images/scr/controller-edit.png)
-
+![Controller editing](images/scr/controller-edit.png)\
 _Controller toolbar visible on hover_
 
 - Click on a controller's name to change it
