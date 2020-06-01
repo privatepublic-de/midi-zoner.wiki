@@ -137,7 +137,7 @@ Caution: If the arpeggiator is enabled, played notes are displayed as black rect
 
 ![Arp pattern](images/scr/arp-pattern.png)
 
-Edit the arpeggiator play pattern with the dots in the pattern bar. The default pattern is 8 steps with every step turned on. Click on a single step to toggle it.
+Edit the arpeggiator play pattern with the dots in the pattern bar. The default pattern is 8 steps with every step turned on. Click on a single step to toggle it. To change the pattern length see below "Euclidian pattern generation".
 
 When the arpeggiator is running, a marker jumps over the currently played steps.
 
@@ -147,7 +147,7 @@ To produce interesting rhythmic patterns and even polyrhythms with multiple zone
 
 ![Pattern generator](images/scr/arp-pattern-gen.png)
 
-You can generate an [euclidian pattern](https://en.wikipedia.org/wiki/Euclidean_rhythm) by entering how many steps should occur in a total number of steps. Best results come from odd numbers in larger even numbers. Try something like 7 in 12. The first number has always to be smaller than the second (it's a greatest common divisor calculation). Pressing "OK" generates a new pattern out of the given numbers.
+You can generate an [euclidian pattern](https://en.wikipedia.org/wiki/Euclidean_rhythm) by entering how many steps should occur in a total number of steps. Intresting results come from odd numbers in larger even numbers and vice versa. Try something like 7 in 12. The first number has always to be smaller than the second (it's a greatest common divisor calculation). Pressing "OK" generates a new pattern out of the given numbers.
 
 You can shift your pattern (generated or entered manually) one step to the left or right with the < arrow > buttons.
 
