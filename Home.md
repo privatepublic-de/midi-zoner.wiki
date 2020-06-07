@@ -62,12 +62,11 @@ Add a new zone with the <img src="images/ic_add_24px.svg" height="18"/> button a
 
 ### Zone input configuration
 
-- `select MIDI output`
-
-  Select the target MIDI output device for the zone with this drop-down menu. The number buttons at the right of the drop-down menu select your targeted MIDI channel.
-
 - `R` – "Receive". Turn this button off and the zone will not receive any MIDI data. You can for example temporarely mute a zone with turning off "Receive". You can turn on "Receive" for all zones in the configuration bar. If a zone's receive is turned off (and arpeggiator "Hold" is not on) it will be displayed grayed out to indicate, that it wont make any sounds.
 - `S` – "Solo". Only this zone will receive MIDI data. All other zones are muted (`R` set to off). You can "solo" multiple zones and you can turn off "Solo" for all zones in the configuration bar.
+- `select MIDI output` ("Rev2" selected in picture above)
+
+  Select the target MIDI output device for the zone with this drop-down menu. The number buttons at the right of the drop-down menu select your targeted MIDI channel.
 
 ### Tool buttons
 
