@@ -105,6 +105,10 @@ In drum mode each lane corresponds to one MIDI note (a drum hit).
 
 Click any step in a lane to toggle it on or off. The lane length can differ from other lanes, allowing polyrhythmic drum patterns.
 
+### Expanding Lane Controls
+
+Click the **▶** chevron — a vertical button spanning all lanes between the lane labels and the step grid — to expand per-lane controls: note number, lane length, pattern shift buttons, and the Euclidean fill button. Click again to collapse back to the compact step-only view.
+
 ## Copy and Paste
 
 Right-click on a step for step-level operations:
