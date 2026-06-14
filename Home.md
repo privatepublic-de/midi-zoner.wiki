@@ -67,7 +67,7 @@ The bottom toolbar sits below the zone list.
 
 | Control | Action |
 |---|---|
-| **+ Add zone** | Create a new zone |
+| **+ Add zone** | Create a new zone (also available as a small dim button at the end of the zone list) |
 | **Delete all** | Remove all zones |
 | **Arr: A B C D** | Switch the active arrangement |
 | **Quant:** | Quantization boundary for arrangement switching (4/4, 3/4, 1/4, 1/16) |

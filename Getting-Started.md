@@ -43,7 +43,7 @@ If you have an external device sending MIDI clock, select it from the **Clock** 
 
 ## Adding Your First Zone
 
-1. Click the **+** button at the bottom of the zone list.
+1. Click **+ Add zone** in the bottom toolbar, or use the small, dim add button that appears at the end of the zone list.
 2. A new zone appears with a random color.
 3. Click the I/O routing display in the zone header to open the routing popup.
 4. Select your **output device** and **MIDI channel**.
