@@ -39,10 +39,10 @@ The top toolbar is always visible. It has three groups.
 
 | Control | Action |
 |---|---|
-| Load / Save | Load or save a scene file |
-| ✓ | Enable all zones (receive MIDI on) |
-| S | Turn off solo on all zones |
-| H | Turn off arpeggiator Hold on all zones |
+| <img src="images/ic_folder_open_24px.svg" height="16"/> Load / <img src="images/ic_archive_24px.svg" height="16"/> Save | Load or save a scene file |
+| <img src="images/ic_check_24px.svg" height="16"/> | Enable all zones (receive MIDI on) |
+| **S** | Turn off solo on all zones |
+| **H** | Turn off arpeggiator Hold on all zones |
 
 **Center — MIDI and clock**
 
@@ -51,7 +51,7 @@ The top toolbar is always visible. It has three groups.
 | Arrangement indicator | Shows the active arrangement (A/B/C/D) |
 | **In:** | Click to open the MIDI input port selector. Multiple ports can be active at once. |
 | **Clock:** | Select the clock source — a connected MIDI device or **INTERNAL** |
-| Clock output button | Click to select which output ports receive MIDI clock |
+| <img src="images/ic_query_builder_24px.svg" height="16"/> <img src="images/ic_keyboard_double_arrow_right_24px.svg" height="16"/> Clock output | Click to select which output ports receive MIDI clock |
 | **Start** | Start / stop the internal clock and all arpeggiators and sequencers (`Space` shortcut). Only shown when **INTERNAL** is selected. |
 | **BPM:** | Set the internal clock tempo (30–240). Only shown when **INTERNAL** is selected. |
 
@@ -59,11 +59,11 @@ The top toolbar is always visible. It has three groups.
 
 | Control | Action |
 |---|---|
-| Zoom controls | Zoom out / 1:1 / Zoom in |
-| Palette | Shuffle zone background colors |
-| About | Version and feature info |
-| ↩ / ↪ | Undo / Redo |
-| Panic | Send All Notes Off to all outputs |
+| <img src="images/ic_zoom_out_24px.svg" height="16"/> / 1:1 / <img src="images/ic_zoom_in_24px.svg" height="16"/> | Zoom out / reset / zoom in |
+| <img src="images/ic_palette_24px.svg" height="16"/> | Shuffle zone background colors |
+| <img src="images/ic_info_outline_24px.svg" height="16"/> | Version and feature info |
+| <img src="images/ic_undo_24px.svg" height="16"/> / <img src="images/ic_redo_24px.svg" height="16"/> | Undo / Redo |
+| **Panic** | Send All Notes Off to all outputs |
 
 ## Bottom Toolbar
 
@@ -71,7 +71,7 @@ The bottom toolbar sits below the zone list.
 
 | Control | Action |
 |---|---|
-| **+ Add zone** | Create a new zone (also available as a small dim button at the end of the zone list) |
+| <img src="images/ic_add_24px.svg" height="16"/> **Add zone** | Create a new zone (also available as a small dim button at the end of the zone list) |
 | **Delete all** | Remove all zones |
 | **Arr: A B C D** | Switch the active arrangement |
 | **Quant:** | Quantization boundary for arrangement switching (4/4, 3/4, 1/4, 1/16) |
