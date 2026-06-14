@@ -39,6 +39,8 @@ The **quantization** dropdown next to the arrangement buttons sets the boundary 
 
 When **Key Switches** is enabled (toggle in the toolbar), incoming MIDI notes in the range C-2 to G0 (notes 0–19) are intercepted and used to control zones and arrangements — they are not forwarded to any zone.
 
+Note names use the **middle C = C4** convention. See [[Zones#note-naming-convention]] if your hardware uses a different octave numbering.
+
 | MIDI note | Range | Action |
 |---|---|---|
 | C-1 to G-1 | 0–7 | Toggle mute on zones 1–8 |

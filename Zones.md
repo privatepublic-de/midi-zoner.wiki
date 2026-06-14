@@ -35,6 +35,16 @@ Click the routing display to open the popup. It has two rows:
 
 > When a per-zone input port is set, that zone only responds to that specific port — it ignores the global input selection entirely.
 
+## Note Naming Convention
+
+midi-zoner uses **middle C = C4** (MIDI note 60). This matches most DAWs and Roland/Korg hardware. If your keyboard or other software labels middle C as C3 (Yamaha convention), all note names in midi-zoner will appear one octave higher than you expect — just mentally subtract 1 from the octave number.
+
+| Note | midi-zoner | Yamaha convention |
+|---|---|---|
+| MIDI 0 | C-1 | C-2 |
+| MIDI 60 | C4 (middle C) | C3 |
+| MIDI 127 | G9 | G8 |
+
 ## Note Range
 
 The rounded piano-roll bar shows the active note range. Vertical lines mark octaves. Notes played are shown as white highlights.
