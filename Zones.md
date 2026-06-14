@@ -6,21 +6,21 @@ A zone routes incoming MIDI events to a specific output device and channel. Each
 
 ## Zone Header
 
-Each zone has a header row that is always visible. Most controls use icon buttons — these will be illustrated with screenshots; for now the icons are described in words.
+Each zone has a header row that is always visible.
 
 | Element | Description |
 |---|---|
-| **R** (Receive) | Enable/mute the zone. Shows a checkmark when active, an X when muted. Grayed-out zones produce no sound. |
+| <img src="images/ic_check_box_24px.svg" height="16"/> / <img src="images/ic_check_box_outline_blank_24px.svg" height="16"/> (Receive) | Enable/mute the zone. Grayed-out zones produce no sound. |
 | **S** (Solo) | Solo this zone — all other zones are muted. Click again to un-solo. Double-click for exclusive solo (un-solos all others first). |
-| **Seq** | Show/hide the step sequencer. |
+| <img src="images/ic_view_comfy_24px.svg" height="16"/> (Seq) | Show/hide the step sequencer. |
 | **Arp** | Enable/disable the arpeggiator. |
 | **CC** | Show/hide the CC controllers. |
 | Zone label | Click to rename. |
 | I/O routing | Click to open the input/output routing popup (see [[#io-routing]] below). |
-| Clock transmit | Toggle sending MIDI clock and transport messages to this zone's output port. Shows a filled clock icon when active. |
-| Color | Click to change the zone color. |
-| Drag handle | Drag to reorder zones in the list. |
-| ✕ | Delete the zone. |
+| <img src="images/ic_query_builder_24px.svg" height="16"/> / <img src="images/ic_watch_later_24px.svg" height="16"/> (Clock transmit) | Toggle sending MIDI clock and transport messages to this zone's output port. Outline icon = off, filled icon = on. |
+| <img src="images/ic_palette_24px.svg" height="16"/> | Click to change the zone color. |
+| <img src="images/ic_drag_indicator_24px.svg" height="16"/> | Drag to reorder zones in the list. |
+| <img src="images/ic_close_24px.svg" height="16"/> | Delete the zone. |
 
 ## I/O Routing
 
