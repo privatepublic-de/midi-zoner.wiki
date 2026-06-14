@@ -17,7 +17,7 @@ midi-zoner splits your MIDI keyboard (or any MIDI input) across multiple **zones
 - **[[Arrangements]]** — A/B/C/D snapshots, live switching, quantization, key switches
 - **[[CC Controllers]]** — rotary knobs, 14-bit, button banks, note-to-CC
 - **[[Clock and Sync]]** — internal clock, external clock, clock output routing
-- **[[Scene-Management|Saving and Loading]]** — save/load files to disk, undo/redo
+- **[[Saving and Loading|Scene-Management]]** — save/load files to disk, undo/redo
 
 ## Application Window
 
