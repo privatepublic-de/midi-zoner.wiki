@@ -41,13 +41,13 @@ When **Key Switches** is enabled (toggle in the toolbar), incoming MIDI notes in
 
 | MIDI note | Range | Action |
 |---|---|---|
-| C-2 to G-1 | 0–7 | Toggle mute on zones 1–8 |
+| C-1 to G-1 | 0–7 | Toggle mute on zones 1–8 |
 | G#-1 to D#0 | 8–15 | Toggle sequencer on zones 1–8 |
 | E0 to G0 | 16–19 | Select arrangements A / B / C / D |
 
 Press the **?** button next to the Key Switches toggle to view the full note table.
 
-> Key switches work from any active MIDI input — the key switch note range sits below the lowest standard playing range (C-2 is below C0 on most keyboards), so it typically doesn't interfere with normal playing.
+> Key switches work from any active MIDI input — the key switch note range sits below the lowest standard playing range (C-1 is below C0 on most keyboards), so it typically doesn't interfere with normal playing.
 
 ## Live Performance Tips
 

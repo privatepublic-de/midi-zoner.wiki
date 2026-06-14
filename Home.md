@@ -27,34 +27,54 @@ The midi-zoner window has two main areas: the **toolbar** at the top, and the **
 
 To change the display size use the same shortcuts as in a web browser: `Ctrl+Plus` / `Ctrl+Minus` / `Ctrl+0` (use `Cmd` on Mac). The same options are in the application menu bar (press `Alt` on Windows to reveal it).
 
-## Toolbar
+## Top Toolbar
 
-The toolbar is always visible at the top.
+The top toolbar is always visible. It has three groups.
 
-**Left side**
+**Left group**
 
 | Control | Action |
 |---|---|
 | Load / Save | Load or save a scene file |
-| R | Enable all zones (receive MIDI on) |
+| ✓ | Enable all zones (receive MIDI on) |
 | S | Turn off solo on all zones |
 | H | Turn off arpeggiator Hold on all zones |
-| ↩ / ↪ | Undo / Redo |
 
-**Right side**
+**Center — MIDI and clock**
 
 | Control | Action |
 |---|---|
-| Arrangement indicator (A/B/C/D) | Shows the active arrangement |
-| A B C D buttons | Switch arrangement |
-| Zoom controls | Zoom in, out, or reset |
-| Palette | Shuffle zone colors |
+| Arrangement indicator | Shows the active arrangement (A/B/C/D) |
+| **In:** | Click to open the MIDI input port selector. Multiple ports can be active at once. |
+| **Clock:** | Select the clock source — a connected MIDI device or **INTERNAL** |
+| Clock output button | Click to select which output ports receive MIDI clock |
+| **Start** | Start / stop the internal clock and all arpeggiators and sequencers (`Space` shortcut). Only shown when **INTERNAL** is selected. |
+| **BPM:** | Set the internal clock tempo (30–240). Only shown when **INTERNAL** is selected. |
+
+**Right group**
+
+| Control | Action |
+|---|---|
+| Zoom controls | Zoom out / 1:1 / Zoom in |
+| Palette | Shuffle zone background colors |
 | About | Version and feature info |
+| ↩ / ↪ | Undo / Redo |
 | Panic | Send All Notes Off to all outputs |
 
-**Clock section** — see [[Clock and Sync]].
+## Bottom Toolbar
 
-**Key Switches toggle** — when enabled, low MIDI notes (C-2 to G0) control zones and arrangements. See [[Arrangements#key-switches]].
+The bottom toolbar sits below the zone list.
+
+| Control | Action |
+|---|---|
+| **+ Add zone** | Create a new zone |
+| **Delete all** | Remove all zones |
+| **Arr: A B C D** | Switch the active arrangement |
+| **Quant:** | Quantization boundary for arrangement switching (4/4, 3/4, 1/4, 1/16) |
+| **Key switches** | Enable MIDI note key switches for zone mute and arrangement selection |
+| **?** | Open the key switch reference table |
+
+**Key Switches** — when enabled, MIDI notes C-1 to G0 (notes 0–19) control zones and arrangements instead of being routed to zones. See [[Arrangements#key-switches]].
 
 ## Download
 
