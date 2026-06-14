@@ -4,33 +4,33 @@ Each zone has a step sequencer. Show it with the **Seq** button in the zone head
 
 ## Melodic vs Drum Mode
 
-Toggle between modes with the **Mode** button in the sequencer header.
+Toggle between modes with the mode button in the sequencer header — it reads **Notes** in melodic mode and **Drums** in drum mode.
 
-| | Melodic | Drum |
-|---|---|---|
-| Max steps | 256 | 64 per lane |
-| Polyphony | Multiple notes per step | One note per lane |
-| Lanes | — | 1–12 lanes |
+|             | Melodic                 | Drum                |
+| ----------- | ----------------------- | ------------------- |
+| Max steps   | 256                     | 64 per lane         |
+| Polyphony   | Multiple notes per step | One note per lane   |
+| Lanes       | —                       | 1–12 lanes          |
 | Note source | Played or recorded live | Fixed note per lane |
 
 ## Sequencer Settings
 
-| Control | Description |
-|---|---|
-| **Steps** | Number of steps in the sequence (1–256 melodic, 1–64 drum) |
-| **Division** | Step resolution (whole note to 32nd-note triplet) |
-| **Lanes** (drum only) | Number of drum lanes (1–12) |
-| **◀ ▶** | Shift all steps one position left or right |
-| **Transpose** | Shift all note pitches up or down (±1 to ±12 semitones) |
-| **Adjust** | Batch operations: double/halve tempo, scale velocity, euclidean fill |
-| **Clear all** | Erase the entire sequence |
-| **Rec** | Toggle live recording |
+| Control               | Description                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Steps**             | Number of steps in the sequence (1–256 melodic, 1–64 drum)                                            |
+| **Division**          | Step resolution (whole note to 32nd-note triplet)                                                     |
+| **Lanes** (drum only) | Number of drum lanes (1–12)                                                                           |
+| **◀ ▶**               | Shift all steps one position left or right                                                            |
+| **Transpose**         | Shift all note pitches up or down (±1 to ±12 semitones)                                               |
+| **Adjust sequence**   | Batch operations: Double, 1/2 slower, 1/3 slower, Velocity 133%, Velocity 75%, Euclidean Distribution |
+| **Clear all**         | Erase the entire sequence                                                                             |
+| **Rec**               | Toggle live recording                                                                                 |
 
 ## Step Grid
 
-Click a step to select it. Click a selected step to deselect. Drag across multiple steps to select a range.
+Click a step to select it. Click a selected step to deselect. **Drag** across multiple steps to select a range — the selection can then be edited as a group (velocity, gate, condition, chance) or copied via right-click.
 
-- **Double-click** a step to clear it.
+- **Double-click** a drum step to clear it (drum mode only).
 - **Right-click** a step or the grid for copy/paste/clear options.
 
 Empty steps are shown dimly; steps with notes are highlighted. The playhead moves across the grid while the sequencer is running.
@@ -54,14 +54,14 @@ The notes panel shows which pitches are in this step. During live recording, pla
 - **Chance**: probability this step fires (0–100%). At 100% it always plays.
 - **Condition**: rule for when this step plays:
 
-| Condition | When it plays |
-|---|---|
-| Always | Every cycle |
-| If previous played | Only if the previous step fired |
+| Condition               | When it plays                          |
+| ----------------------- | -------------------------------------- |
+| Always                  | Every cycle                            |
+| If previous played      | Only if the previous step fired        |
 | If previous didn't play | Only if the previous step did not fire |
-| 1st cycle only | Only on the very first loop iteration |
-| Not 1st cycle | Every cycle except the first |
-| Every N cycles | Once every N repetitions |
+| 1st cycle only          | Only on the very first loop iteration  |
+| Not 1st cycle           | Every cycle except the first           |
+| Every N cycles          | Once every N repetitions               |
 
 ### Ratchet
 
@@ -91,23 +91,25 @@ In drum mode each lane corresponds to one MIDI note (a drum hit).
 
 **Per-lane controls:**
 
-| Control | Description |
-|---|---|
-| Enable toggle | Mute/unmute this lane |
-| Solo | Solo this lane |
-| Note selector | Which MIDI note this lane triggers |
-| Euclidean | Distribute N hits evenly across the lane length |
-| ◀ ▶ | Reorder lanes |
+| Control       | Description                                                                 |
+| ------------- | --------------------------------------------------------------------------- |
+| Enable toggle | Mute/unmute this lane                                                       |
+| Solo          | Solo this lane                                                              |
+| Note selector | Which MIDI note this lane triggers. **MIDI learn**: click the note field to activate learn mode (field highlights), then play a note on your keyboard — the note number is captured immediately and the field flashes to confirm. Click away to cancel. |
+| Euclidean     | Distribute N hits evenly across the lane length                             |
+| ◀ ▶           | Shift the step pattern within this lane left or right (rotates the pattern) |
 
 Click any step in a lane to toggle it on or off. The lane length can differ from other lanes, allowing polyrhythmic drum patterns.
 
-## Copy, Paste, and Transpose
+## Copy and Paste
 
-Right-click on the step grid to access:
+Right-click on a step for step-level operations:
 
-- **Copy step / Paste step**: copy a single step's contents to another.
-- **Copy sequence / Paste sequence**: copy the entire sequence.
-- **Transpose**: semitone-shift all notes in the sequence up or down.
-- **Double**: double the sequence length by duplicating the pattern.
-- **Half-time**: halve the sequence by keeping only every other step.
-- **Scale velocity**: multiply all step velocities by a percentage.
+- **Copy step / Paste step**: copy a single step's contents to another position.
+- **Clear step**: erase this step.
+- **Clear all**: erase the entire sequence.
+
+Right-click on a drum lane for lane-level operations (drum mode):
+
+- **Copy lane / Paste lane**: copy a lane's entire step pattern.
+- **Clear lane**: erase all steps in this lane.

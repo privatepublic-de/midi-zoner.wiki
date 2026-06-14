@@ -17,13 +17,17 @@ midi-zoner splits your MIDI keyboard (or any MIDI input) across multiple **zones
 - **[[Arrangements]]** — A/B/C/D snapshots, live switching, quantization, key switches
 - **[[CC Controllers]]** — rotary knobs, 14-bit, button banks, note-to-CC
 - **[[Clock and Sync]]** — internal clock, external clock, clock output routing
-- **[[Scene Management]]** — save/load JSON files, undo/redo
+- **[[Scene-Management|Saving and Loading]]** — save/load files to disk, undo/redo
 
 ## Application Window
 
-The midi-zoner window has two main areas: the **toolbar** at the top, and the **zone list** below it.
-
 ![A midi-zoner session](images/scr/mz-full-dark.png)
+
+The midi-zoner window has three sections:
+
+- **Top toolbar** — always visible. Contains MIDI input and clock settings on the left/center, and zoom, undo/redo, panic, and utility buttons on the right.
+- **Zone list** — the main working area. Each zone is a row with its own note range, routing, arpeggiator, sequencer, and CC controllers.
+- **Bottom toolbar** — always visible below the zone list. Contains the add/delete zone buttons, arrangement selection (A/B/C/D), quantization setting, and the key switches toggle.
 
 To change the display size use the same shortcuts as in a web browser: `Ctrl+Plus` / `Ctrl+Minus` / `Ctrl+0` (use `Cmd` on Mac). The same options are in the application menu bar (press `Alt` on Windows to reveal it).
 

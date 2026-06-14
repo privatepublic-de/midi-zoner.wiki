@@ -10,7 +10,7 @@ Use the **Clock** dropdown in the toolbar to choose the source.
 
 Select **INTERNAL** from the Clock dropdown. Set the **BPM** (30–240) and press **Start** to begin. Press `Space` as a keyboard shortcut for Start/Stop.
 
-The internal clock is generated via the Web Audio API for stable, low-jitter timing.
+The internal clock is generated via the Web Audio API, which gives solid timing — but it is not as tight as a dedicated hardware clock or a DAW's MIDI engine. For critical sync situations, an external clock source is recommended.
 
 ### External Clock
 

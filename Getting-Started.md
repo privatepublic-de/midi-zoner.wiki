@@ -2,11 +2,8 @@
 
 ## Installation
 
-midi-zoner is an [Electron](https://www.electronjs.org/) application. You can either download a pre-built release or build it yourself.
+midi-zoner is an [Electron](https://www.electronjs.org/) application. Build it from source:
 
-**Download a release** (recommended): grab the installer for your platform from the [releases page](https://github.com/privatepublic-de/midi-zoner/releases). Builds are available for macOS, Windows, and Linux (AppImage).
-
-**Build from source**:
 
 ```bash
 git clone https://github.com/privatepublic-de/midi-zoner.git
