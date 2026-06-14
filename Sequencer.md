@@ -2,6 +2,8 @@
 
 Each zone has a step sequencer. Show it with the **Seq** button in the zone header. The sequencer needs a clock to run — see [[Clock and Sync]].
 
+![Sequencer — melodic mode](images/scr/seq-melodic.png)
+
 ## Melodic vs Drum Mode
 
 Toggle between modes with the mode button in the sequencer header — it reads **Notes** in melodic mode and **Drums** in drum mode.
@@ -86,6 +88,8 @@ Press **Rec** while the sequencer is running. Notes you play on the keyboard are
 - Use **Add notes** to layer notes onto existing steps rather than replacing them.
 
 ## Drum Mode
+
+![Sequencer — drum mode](images/scr/seq-drum.png)
 
 In drum mode each lane corresponds to one MIDI note (a drum hit).
 

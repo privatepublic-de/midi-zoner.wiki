@@ -4,6 +4,8 @@ Each zone can have any number of custom CC controllers. They send MIDI Control C
 
 The default controllers are **Volume** (CC 7) and **Wheel** (CC 1).
 
+![CC controllers](images/scr/mz-controllers.png)
+
 ## Interacting with Knobs
 
 - **Drag down** to increase a value, **drag up** to decrease it.

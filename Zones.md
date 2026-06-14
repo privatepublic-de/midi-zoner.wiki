@@ -2,6 +2,8 @@
 
 A zone routes incoming MIDI events to a specific output device and channel. Each zone can be limited to a note range, filtered, transposed, and given its own arpeggiator and step sequencer.
 
+![Zone header and note range bar](images/scr/single-zone.png)
+
 ## Zone Header
 
 Each zone has a header row that is always visible. Most controls use icon buttons — these will be illustrated with screenshots; for now the icons are described in words.

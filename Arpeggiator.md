@@ -6,6 +6,8 @@ The arpeggiator needs a clock signal to run. Set **Clock** to INTERNAL and press
 
 > When the arpeggiator is enabled, played notes appear as black rectangles in the note range bar. The highlighted ones are the notes currently sounding.
 
+![Arpeggiator section](images/scr/arp.png)
+
 ## Direction
 
 The **Direction** dropdown controls the order in which held notes are played:
