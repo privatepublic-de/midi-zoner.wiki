@@ -10,10 +10,16 @@ Every change is saved within half a second and restored the next time you open m
 
 Under **Setup → Scene**:
 
-- **Save** writes the whole scene to a file you choose: all zones with their four arrangements (sequences, arpeggios, kept takes), controllers, routing and output names, clock outputs, tempo, meters and loop ranges. The file is plain JSON.
-- **Load** reads a scene file and **adds its zones** (with their arrangements, sequences, kept takes and controllers) to the ones you have. Everything else stays as it is: the file's tempo, meters, loop ranges, output names and clock outputs are not loaded. To load a scene's zones on their own, use **Delete all** first. Loading can be undone.
+- **Save** writes the whole scene to a file you choose: all zones with their four arrangements (sequences, arpeggios, kept takes), controllers, routing and output names, the active MIDI inputs, clock outputs, tempo, meters, loop ranges, the active arrangement, the Switching settings and the Key switches and Mackie outline settings. The file is plain JSON.
+- **Load** opens a scene file and **replaces the current scene** with it, all of the above included. Anything the file doesn't have (from an older version, say) goes back to its default.
 
-To save a single zone, choose **Save zone to file…** in the zone's **⋯** menu. Loading that file adds the zone to your scene, which makes it easy to carry a zone from one scene to another.
+To save a single zone, choose **Save zone to file…** in the zone's **⋯** menu. Loading that file with **Load** **adds** the zone to your scene instead of replacing it, which makes it easy to carry a zone from one scene to another.
+
+Loading can be undone: `Cmd+Z` brings back the scene you had before.
+
+### Scenes from Another Computer
+
+A scene refers to MIDI ports by the ids this computer gave them, and another computer gives the same device a different id. When you load a scene, ports it refers to that aren't here are re-linked to a connected port with the same name. If no port has that name, or several do (two identical devices), the zone shows the port as **⚠ missing** until you choose one.
 
 ## Stored per Computer
 
