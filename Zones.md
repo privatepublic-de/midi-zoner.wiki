@@ -1,55 +1,62 @@
 # Zones
 
-A zone routes incoming MIDI events to a specific output device and channel. Each zone can be limited to a note range, filtered, transposed, and given its own arpeggiator and step sequencer.
+A zone takes what you play in its key range and sends it to one output device and channel. Each zone can transpose and filter what it sends, and has its own arpeggiator, step sequencer, takes and controller panel.
 
-![Zone header and note range bar](images/scr/single-zone.png)
+![A zone card](images/scr/single-zone.png)
 
 ## Zone Header
 
-Each zone has a header row that is always visible.
-
 | Element | Description |
 |---|---|
-| <img src="images/ic_check_box_24px.svg" height="16"/> / <img src="images/ic_check_box_outline_blank_24px.svg" height="16"/> (Receive) | Enable/mute the zone. Grayed-out zones produce no sound. |
-| **S** (Solo) | Solo this zone — all other zones are muted. Click again to un-solo. Double-click for exclusive solo (un-solos all others first). |
-| <img src="images/ic_view_comfy_24px.svg" height="16"/> (Seq) | Show/hide the step sequencer. |
-| **Arp** | Enable/disable the arpeggiator. |
-| **CC** | Show/hide the CC controllers. |
-| Zone label | Click to rename. |
-| I/O routing | Click to open the input/output routing popup (see [[#io-routing]] below). |
-| <img src="images/ic_query_builder_24px.svg" height="16"/> / <img src="images/ic_watch_later_24px.svg" height="16"/> (Clock transmit) | Toggle sending MIDI clock and transport messages to this zone's output port. Outline icon = off, filled icon = on. |
-| <img src="images/ic_palette_24px.svg" height="16"/> | Click to change the zone color. |
-| <img src="images/ic_drag_indicator_24px.svg" height="16"/> | Drag to reorder zones in the list. |
-| <img src="images/ic_close_24px.svg" height="16"/> | Delete the zone. |
+| **M** | Mute. Lit red while the zone is muted. |
+| **S** | Solo: only soloed zones hear the keyboard. Double-click to solo only this zone. |
+| Name | The zone's name in its color. Click to rename. |
+| **Seq** | Step sequencer on/off. See [[Sequencer]]. |
+| **Arp** | Arpeggiator on/off. See [[Arpeggiator]]. |
+| **Trk** | Play the kept takes of this arrangement. See [Track View and Takes](Track-View-and-Takes). |
+| **CC** | Show the controller panel. See [[CC Controllers]]. |
+| Output | Where the zone sends to: device and channel, or the name you gave that pair. Click for the routing popup (below). Red when there is no output or the device is missing. |
+| Clock icon | Send MIDI clock and start/stop to this zone's output device. |
+| LED | Lights while the zone sends MIDI. |
+| **⋯** | Zone menu: change color, save the zone to a file, copy it to another arrangement, delete. Right-clicking the header opens the same menu. |
+| ⠿ | Drag to reorder zones. |
+
+Lit chips are on; **Seq**, **Arp** and **Trk** dim when the zone is muted.
+
+### What mute and solo affect
+
+**M** and **S** decide whether a zone hears your **keyboard**. A muted zone's sequencer, kept takes and held arpeggio keep playing, so you can mute a zone to stop it from reacting to your playing while its pattern goes on. To silence a sequence, switch **Seq** off.
+
+Mute and solo are part of the arrangement, so switching arrangements can change them. In the top bar, **M** clears all mutes and **S** clears all solos.
+
+With **Setup → View → Fold silenced zones** on, zones silenced by another zone's solo fold up like muted zones; with it off they stay as they are, dimmed.
+
+## Mini Lane
+
+Below the header, a zone with something to play shows a strip of what it plays: behind the playhead what it sent, ahead what comes next from its sequence and kept takes. Dashed notes won't sound, for example while **Seq** is off or when a step's condition will skip it. A zone switch that is waiting for the next bar shows as a line where it will land.
 
 ## I/O Routing
 
-Click the routing display to open the popup. It has two rows:
+Click the output field in the header to open the routing popup. It reads from top to bottom, in the order the signal takes:
 
-**Out row** — the MIDI destination for this zone
-- **Port**: select the output device.
-- **Ch**: select the MIDI channel (1–16).
-- **Clock**: toggle to send MIDI clock and transport to this output port.
-- **Preset name**: type a name for the current port+channel combination (e.g. "Piano" for your synth on channel 3). Once named, that preset appears at the top of the port dropdown on every zone — selecting it sets both the port and channel in one click. The compact routing display then shows the preset name instead of the raw port name and channel number. Presets are shared across all zones and saved with the scene.
+![Routing popup](images/scr/routing.png)
 
-**In row** — per-zone input filtering (optional)
-- **Port**: restrict this zone to a specific MIDI input port. Leave blank to respond to all globally selected inputs.
-- **Ch**: restrict to a specific MIDI channel (1–16), or leave at "All".
+- **In**: **Global** takes the inputs chosen under **Setup → In**. Choose a port to give this zone an input of its own, and a channel next to it. A zone with its own input ignores the global input selection.
+- **MPE**: for MPE keyboards, see [[MPE]].
+- **Out**: the output device and channel.
+- The field under **Out** names this device + channel pair (for example "Piano" for your synth on channel 3). Named pairs are listed at the top of every zone's output selector, so one click sets both, and the header shows the name instead of port and channel. Names are saved with the scene.
 
-> When a per-zone input port is set, that zone only responds to that specific port — it ignores the global input selection entirely.
+## Key Range
 
-## Zone — Note Range
+The keyboard strip at the bottom of the card shows the zone's key range; this is where the name "midi-zoner" comes from. Notes you play light up on it.
 
-The piano-roll bar defines the **zone**: the range of MIDI notes this zone responds to. This is where the name "midi-zoner" comes from — you carve your keyboard into zones, each routed to a different destination. Vertical lines mark octaves. Notes played are shown as white highlights.
+- Hover over the strip: the nearer end of the range (low or high) follows the mouse. Click to set it.
+- Hold `Shift` to snap to octaves.
+- Double-click to reset to the full keyboard (C-1 to G9).
 
-- **Set low note**: move your mouse across the **upper half** of the bar; the cursor follows the low note edge. Click to set.
-- **Set high note**: move your mouse across the **lower half** of the bar; the cursor follows the high note edge. Click to set.
-- **Snap to octave**: hold `Shift` while clicking.
-- **Reset to full range**: double-click anywhere on the bar.
+### Note Names
 
-### Note Naming Convention
-
-midi-zoner uses **middle C = C4** (MIDI note 60). This matches most DAWs and Roland/Korg hardware. If your keyboard or other software labels middle C as C3 (Yamaha convention), all note names in midi-zoner will appear one octave higher than you expect — just mentally subtract 1 from the octave number.
+midi-zoner uses **middle C = C4** (MIDI note 60), like most DAWs and Roland/Korg hardware. If your keyboard calls middle C "C3" (Yamaha convention), every note name in midi-zoner is one octave higher than you expect.
 
 | Note | midi-zoner | Yamaha convention |
 |---|---|---|
@@ -57,45 +64,56 @@ midi-zoner uses **middle C = C4** (MIDI note 60). This matches most DAWs and Rol
 | MIDI 60 | C4 (middle C) | C3 |
 | MIDI 127 | G9 | G8 |
 
-## Zone Settings
+## Settings Row
 
-Below the note range bar is a settings row that is always visible.
+Below the keyboard strip:
 
 ### Oct
 
-A row of seven segments that transpose the zone's output by –3 to +3 octaves. The center segment is 0 (no transposition).
+Transposes what the zone sends by −3 to +3 octaves. The chosen octave's number is bright.
 
 ### Filters
 
-Click **Filters** to expand the filter controls inline. Each toggle controls whether that type of MIDI message is passed through to the zone's output — turn one off to block it. The velocity controls at the bottom let you scale or override the velocity of every note sent from this zone.
+![Filters](images/scr/zone-settings.png)
+
+Choose which messages pass to the output (lit = passed):
 
 | Control | Description |
 |---|---|
-| **PB** | Pass through Pitch Bend |
-| **Mod** | Pass through Mod Wheel (CC 1) |
-| **Sustain** | Pass through Sustain Pedal (CC 64) |
-| **CC** | Pass through all other Control Change messages |
-| **AT › Mod** | Convert Aftertouch (channel pressure) to Mod Wheel |
-| **PRGM** | Pass through Program Change |
-| **Fixed Vel** | Force all notes to a fixed velocity (1–127) |
-| **Vel%** | Scale incoming velocity by a percentage (0–200%). 100% = no change. |
+| **Pitch Bend** | Pitch bend |
+| **Wheel** | Mod wheel (CC 1) |
+| **Sustain** | Sustain pedal (CC 64) |
+| **CC** | All other control changes |
+| **Aftertouch > MW** | Turns channel aftertouch into mod wheel |
+| **Program** | Program changes |
+| **Fixed Vel** | Every note-on gets this velocity (1–127) |
+| **Vel%** | Scales note-on velocity (0–200 %; 100 % = unchanged) |
+
+Fixed Vel and Vel% change note-ons only; release velocity passes as it came.
 
 ### Program
 
-Click **Program** to expand the program change controls inline:
+Program number (1–128), sent when you change it, with optional **Bank MSB** and **LSB** before it. Clear a field to stop sending it.
 
-- **Program number** (1–128): sends a program change to the output device immediately when changed. Clear the field to stop sending program changes.
-- **Bank MSB / LSB**: optionally send a bank select before the program change. Clear the fields to disable bank select.
+### Sustain
 
-### Sustain On
-
-A button that manually sends a sustain-pedal-on message (CC 64 = 127) to the output. Useful for latching sustain on a remote device without a physical pedal.
+Sends sustain on to the output, for latching sustain on a synth without a pedal.
 
 ### Swing
 
-Shifts every other clock tick later to create a swung feel. 0% = straight, 100% = maximum swing. Applies to both the arpeggiator and the step sequencer for this zone.
+Shown while the sequencer or arpeggiator is on. Delays every other step: 0 % is straight, higher values swing more. Applies to both the arpeggiator and the sequencer of this zone.
 
-## Solo and Mute
+## Switching in Time
 
-- Solo state is **per-arrangement** — switching arrangements can change which zones are soloed or muted.
-- The top toolbar **S** button turns off solo on all zones at once.
+While the clock runs, **M**, **S**, **Seq**, **Arp** and **Trk** can wait for the next bar instead of switching at once, so a part drops in on the one:
+
+- **Quant bar** in the top bar turns this on. **Setup → Switching → Zone switches** sets the boundary: next bar, beat or 16th note.
+- A waiting chip blinks until it switches. Click it again to cancel.
+- `Shift`-click does the opposite of the Quant chip: switch at once while it's lit, wait while it's off.
+- Key switches and Mackie Control buttons wait as well.
+
+With the clock stopped, everything switches at once.
+
+## Arrangements
+
+Most zone settings are stored per arrangement: mute, solo, octave, filters, velocity, arpeggiator, sequence, swing, takes. The zone's output, input, key range, controllers, name and color are the same in all four. See [[Arrangements]].

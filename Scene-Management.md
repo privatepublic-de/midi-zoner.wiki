@@ -1,36 +1,45 @@
 # Saving and Loading
 
-midi-zoner stores your complete setup — all zones, routing, sequences, arrangements, CC controllers, and clock settings — as a JSON file on disk. You can save and load these files at any time.
+midi-zoner saves your setup automatically and can write it to scene files for backups, different gigs or sharing.
 
 ## Auto-Save
 
-Every change is automatically saved to the browser's localStorage (debounced by 500 ms). Your setup is restored the next time you open the application — no manual save needed for everyday use.
+Every change is saved within half a second and restored the next time you open midi-zoner. No manual save is needed for everyday use.
 
-## Saving to Disk
+## Scene Files
 
-Click the **Save** button (archive icon) in the toolbar. A system file dialog opens — choose a location and filename. The file is plain JSON and can be version-controlled, shared, or inspected in a text editor.
+Under **Setup → Scene**:
 
-## Loading from Disk
+- **Save** writes the whole scene to a file you choose: all zones with their four arrangements (sequences, arpeggios, kept takes), controllers, routing and output names, clock outputs, tempo, meters and loop ranges. The file is plain JSON.
+- **Load** reads a scene file and **adds its zones** (with their arrangements, sequences, kept takes and controllers) to the ones you have. Everything else stays as it is: the file's tempo, meters, loop ranges, output names and clock outputs are not loaded. To load a scene's zones on their own, use **Delete all** first. Loading can be undone.
 
-Click the **Load** button (folder icon) in the toolbar and select a previously saved JSON file. The current session is replaced by the loaded file.
+To save a single zone, choose **Save zone to file…** in the zone's **⋯** menu. Loading that file adds the zone to your scene, which makes it easy to carry a zone from one scene to another.
 
-> Loading is undoable — press Undo (↩) immediately after loading to restore the previous session.
+## Stored per Computer
+
+Some settings belong to the computer rather than to a scene, and stay when you load another scene:
+
+- hidden MIDI ports,
+- the clock source,
+- metronome settings,
+- view settings: cards or tracks, zoom, mini view, fold silenced zones, track view zoom and dock height,
+- device presets (stored as their own files, see [[CC Controllers#device-presets]]).
+
+Unkept takes last only for the session; kept takes are saved with the scene.
 
 ## Undo and Redo
 
-midi-zoner maintains an undo history of up to 20 steps.
+midi-zoner keeps the last 20 steps.
 
-| Button | Keyboard | Action |
+| Button | Keys | Action |
 |---|---|---|
-| ↩ | `Ctrl+Z` / `Cmd+Z` | Undo the last change |
-| ↪ | `Ctrl+Shift+Z` / `Cmd+Shift+Z` | Redo |
+| ↶ | `Cmd+Z` (`Ctrl+Z`) | Undo |
+| ↷ | `Cmd+Shift+Z` (`Ctrl+Shift+Z`) | Redo |
 
-The undo and redo buttons in the toolbar are disabled when the respective stack is empty.
+Hover the buttons to see which step they undo or redo; the piano roll and the controller editor show it in their header.
 
-**What is undoable**: all zone edits, CC value changes, sequencer edits, arrangement switches, and file loads.
+Everything you change is undoable, including loading a file. A continuous gesture (dragging a knob, typing a tempo) counts as one step. Typing in a field and then pressing `Cmd+Z` first finishes the typing, then undoes it.
 
-**Gesture grouping**: continuous interactions (such as dragging a CC knob or adjusting BPM) are grouped into a single undo entry so that one undo step reverses the whole drag, not just the last tick.
+## Older Scene Files
 
-## Backward Compatibility
-
-Files saved by older versions of midi-zoner used a 4-layer sequencer format (layers A/B/C/D per zone). These files are automatically migrated on load: each legacy layer maps to the corresponding arrangement (layer A → arrangement A, etc.). No data is lost.
+Files from older versions of midi-zoner, with a 4-layer sequencer per zone, are converted when loaded: layer A becomes arrangement A, and so on.

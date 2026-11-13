@@ -1,59 +1,62 @@
 # Arrangements
 
-midi-zoner has four global arrangements: **A**, **B**, **C**, and **D**. Each arrangement is a snapshot of all zone settings — you can switch between them instantly during a performance.
+midi-zoner has four global arrangements: **A**, **B**, **C** and **D**. Each is a snapshot of all zone settings, and you can switch between them while playing, for example verse, chorus, bridge and solo.
 
 ## What an Arrangement Stores
 
-Switching arrangements changes **per-zone**:
+Per zone:
 
-- Enabled / muted state
-- Solo state
-- Octave transposition
-- All filter settings (mod, sustain, CC, pitch bend, aftertouch, program change)
-- Velocity scaling and fixed velocity
-- All arpeggiator settings (direction, pattern, hold, ratchet, strum taper, euclidean params, swing)
-- The entire step sequence (steps, length, division, drum lanes)
+- Mute and solo
+- Octave
+- Filters, fixed velocity and velocity scaling
+- All arpeggiator settings (direction, rate, octaves, pattern, hold, ratchet, taper) and swing
+- The whole sequence (steps, length, division, drum lanes, parameter locks)
+- The kept takes (each arrangement has its own song, see [[Track View and Takes|Track-View-and-Takes]]) and whether **Trk** plays them
 
-**Not changed** by arrangements (global zone identity):
+For the whole scene:
 
-- Output port and channel
-- Note range
-- CC controllers
-- Label and color
+- The arrangement's **meter** (see below)
+- Its **loop range** in the track view
+
+The same in all four arrangements:
+
+- Output port and channel, input routing, MPE settings
+- Key range
+- Controllers
+- Name and color
 
 ## Switching Arrangements
 
-Click the **A / B / C / D** buttons in the toolbar, or use the keyboard shortcuts **Z / X / C / V**.
+Click **A / B / C / D** in the top bar, press `Z` / `X` / `C` / `V`, or use key switches or Mackie Control (see [[Hardware Control]]).
 
-**When the clock is stopped**: the switch happens immediately.
+- **Clock stopped**: the switch happens at once.
+- **Clock running**: the switch waits for the next bar of the playing arrangement (or beat, or 16th note: **Setup → Switching → A–D**). The chosen letter blinks until then.
 
-**When the clock is running**: the switch is quantized — it takes effect on the next quantization boundary to avoid mid-sequence jumps. The target arrangement button shows a "pending" indicator until the switch happens.
+On a switch, notes of the outgoing arrangement end, sequences and arpeggios continue in the new one, and the takes being recorded end and start anew.
 
-The current arrangement is shown in the **arrangement indicator** in the toolbar. A pending switch shows both the current and upcoming arrangement letters.
+## Copying
 
-### Quantization Setting
+Right-click **A**–**D** in the top bar to copy that arrangement to another one, for all zones. To copy only one zone's settings, use **Copy to Arrangement …** in the zone's **⋯** menu.
 
-The **quantization** dropdown next to the arrangement buttons sets the boundary resolution (e.g. every bar, every 2 bars, every beat). Choose a finer value for faster switching or a coarser one to always land on a musical boundary.
+A good start: set up A, copy it to B, then change B.
 
-## Key Switches
+## Meters
 
-When **Key Switches** is enabled (toggle in the toolbar), incoming MIDI notes in the range C-2 to G0 (notes 0–19) are intercepted and used to control zones and arrangements — they are not forwarded to any zone.
+Each arrangement has a meter, 4/4 unless you change it. Right-click **A**–**D** and choose one: 4/4, 3/4, 2/4, 5/4, 7/4, 5/8 (3+2 or 2+3), 6/8, 7/8 (2+2+3 or 3+2+2), 9/8, 12/8. The field below the list takes any other n/4 or n/8 with a grouping, for example `11/8 3+3+3+2`.
 
-Note names use the **middle C = C4** convention. See [[Zones#note-naming-convention]] if your hardware uses a different octave numbering.
+An arrangement in another meter than 4/4 shows it as a small superscript on its letter.
 
-| MIDI note | Range | Action |
-|---|---|---|
-| C-1 to G-1 | 0–7 | Toggle mute on zones 1–8 |
-| G#-1 to D#0 | 8–15 | Toggle sequencer on zones 1–8 |
-| E0 to G0 | 16–19 | Select arrangements A / B / C / D |
+The meter sets:
 
-Press the **?** button next to the Key Switches toggle to view the full note table.
+- the metronome's beats and accent (in x/8 the click follows the groups, 7/8 = 2+2+3 clicks three times per bar),
+- the count-in,
+- bar lines and numbers in the track view, and snapping of loops and takes,
+- where "next bar" is when switching arrangements and zones.
 
-> Key switches work from any active MIDI input — the key switch note range sits below the lowest standard playing range (C-1 is below C0 on most keyboards), so it typically doesn't interfere with normal playing.
+It does not change the sequencer or the arpeggiator: a 16-step pattern runs on in 7/8 and shifts against the bar, which can be exactly what you want. Changing a meter moves nothing that is already recorded.
 
 ## Live Performance Tips
 
-- Set up each arrangement for a different section of your song (verse, chorus, bridge, solo).
-- Use key switches on a foot controller or the lowest keys of your master keyboard to switch arrangements hands-free.
-- Enable **Hold** on arpeggiators and latch your notes before switching — the arpeggio continues through the switch.
-- Mute and solo states are per-arrangement, so you can have different instruments active in each section.
+- Use key switches on the lowest keys of your keyboard, or a Mackie Control surface, to switch arrangements without the mouse.
+- Each arrangement has its own held arpeggio notes, so a section can bring its own chord.
+- Mute and solo are per arrangement, so each section can have a different set of instruments listening to the keyboard.

@@ -1,84 +1,74 @@
 # Arpeggiator
 
-Each zone has its own arpeggiator. Enable it with the **Arp** button in the zone header.
+Each zone has its own arpeggiator. Switch it on with **Arp** in the zone header.
 
-The arpeggiator needs a clock signal to run. Set **Clock** to INTERNAL and press **Start** (or `Space`), or connect an external MIDI clock device (and start it). See [[Clock and Sync]].
+The arpeggiator needs a running clock: press **Start** (or `Space`) with the internal clock, or start your external clock. See [[Clock and Sync]].
 
-> When the arpeggiator is enabled, played notes appear as black rectangles in the note range bar. The highlighted ones are the notes currently sounding.
+![Arpeggiator](images/scr/arp.png)
 
-![Arpeggiator section](images/scr/arp.png)
+While the arpeggiator is on, the notes it plays from are marked on the zone's keyboard strip, and the mini lane shows what it played.
 
-## Direction
+## Arp (direction)
 
-The **Direction** dropdown controls the order in which held notes are played:
+The order in which the held notes are played:
 
 | Direction | Behavior |
 |---|---|
-| **Up** | Ascending pitch order |
-| **Down** | Descending pitch order |
-| **Up / Down** | Ascend then descend, alternating |
-| **Random** | Random order each step |
-| **Order** | Play notes in the order they were pressed |
-| **Strum ↓** | Fast descending sweep across all held notes |
-| **Strum ↑** | Fast ascending sweep across all held notes |
-| **Strum ↕** | Alternating strum direction on each trigger |
+| **Up** | Ascending |
+| **Down** | Descending |
+| **Up / Down** | Up, then down |
+| **Random** | Random order |
+| **Order** | In the order you pressed the keys |
+| **Strum ↓** | A fast downward sweep over all held notes |
+| **Strum ↑** | A fast upward sweep over all held notes |
+| **Strum ↕** | Alternating up and down sweeps |
 
-### Strum Modes
+### Strum and Taper
 
-Strum modes simulate a guitar-like strum: all held notes are triggered in rapid succession rather than simultaneously. The **Taper** slider (0–100%) gradually reduces velocity across the strum — 0% means all notes at equal velocity, 100% means a strong taper toward silence.
+The strum directions play all held notes in quick succession, like a strummed guitar, instead of one note per step. With a strum direction, **Taper** (0–100 %) makes each note of the sweep quieter than the one before: 0 % keeps all notes equal.
 
-## Division
+## Rate
 
-Note value for each arpeggio step, from whole note down to 32nd-note triplet.
+The length of one arpeggio step, from a whole note down to a 32nd-note triplet.
 
 ## Octaves
 
-Span the arpeggio across 1–4 octaves above the held notes.
+Spreads the arpeggio over 1–4 octaves above the held notes.
 
 ## Repeat
 
-Re-trigger the same note on every step even if it hasn't been released (double-strike effect).
+Plays every note twice.
 
 ## Hold
 
-Latch the arpeggiated notes even after you release the keys.
+Keeps the arpeggio going after you let go of the keys. With Hold on, playing a new chord (after releasing all keys) replaces the held notes. **H** in the top bar turns Hold off on all zones.
 
-- While Hold is active, playing a new chord (release all keys first, then press new ones) replaces the latched notes.
-- The small **t** button inside Hold enables **transpose mode**: pressing a single key while Hold is on transposes the entire latched chord by the interval between that key and the original root. The current transposition interval is shown next to the t button. The held notes are not replaced.
+## Transpose
 
-> Tip: enable Hold, enter a chord, then turn off **R** (Receive) for that zone. The arpeggio continues playing while you perform on other zones without accidentally changing the latched notes.
+With Hold on, **Transpose** turns the next key you play into a transposition of the held arpeggio instead of a new chord. The amount in semitones shows next to it: drag it up or down or scroll to change it, double-click to reset it to 0.
 
-## Len
+> Tip: hold a chord, then mute the zone with **M**. The arpeggio keeps playing (mute only stops the keyboard), and you can play on other zones without changing it.
 
-Gate length — how long each note is held as a percentage of the step length. 100% = full step length, 33% = one third.
+## Gate
+
+How long each note sounds, as a share of the step: 100 % is the full step, 50 % half of it.
 
 ## Chance
 
-Probability that any given step actually plays (0–100%). At 100% every step fires; lower values create rhythmic gaps.
-
-## Taper
-
-Only visible in Strum modes. Gradually reduces velocity across the strum sweep (0–100%).
+The probability that a step plays (0–100 %). Lower values leave random gaps.
 
 ## Ratchet
 
-Subdivides a step into multiple rapid triggers.
-
-- **Ratchet Prob**: probability that a step gets ratcheted (0–100%).
-- **Ratchet Count**: how many times the note repeats within the step (2×, 3×, or 4×).
+Repeats a step quickly within its length. The slider sets the probability that a step is ratcheted (0–100 %), the menu next to it how many times it repeats (2×, 3× or 4×).
 
 ## Pattern
 
-The pattern bar shows which steps in the arpeggio cycle are active. Click any dot to toggle it. The playhead moves across active steps while the arpeggio runs. The default pattern is 8 steps, all on.
+The pattern decides which steps play. Click a cell to switch it on or off, or drag over several. Double-click resets the pattern to 8 steps, all on. A mark under the pattern follows the playing step.
 
-### Euclidean Pattern Generator
+**Hits in length** (for example **5 in 8**) spreads the hits as evenly as possible over the length: a [Euclidean rhythm](https://en.wikipedia.org/wiki/Euclidean_rhythm). Hits go from 1 to 32, the length from 2 to 32. Good starting points: 3 in 8, 5 in 8, 7 in 12, 5 in 16.
 
-Click the edit button to the right of the pattern bar to open the generator overlay. The overlay closes automatically after a short timeout when you move the mouse away.
+The **‹ ›** buttons beside the pattern rotate it one step left or right.
 
-Enter **hits** and **length** (e.g. 7 in 12) to distribute hits as evenly as possible — this is the [Euclidean rhythm](https://en.wikipedia.org/wiki/Euclidean_rhythm) algorithm. Good starting points: 3 in 8, 5 in 8, 7 in 12, 5 in 16.
+## Swing
 
-- Hits range: 1–32. Length range: 2–32.
-- Equal numbers (e.g. 16 in 16) produce a plain on-beat pattern with all steps active.
-- Press **OK** to apply.
-
-The overlay also contains **◀ ▶** buttons to shift the current pattern one step left or right — useful for rotating a generated or hand-edited pattern to a different phase.
+The zone's **Swing** (in the settings row at the bottom of the card) also swings the arpeggiator. See [[Zones#swing]].

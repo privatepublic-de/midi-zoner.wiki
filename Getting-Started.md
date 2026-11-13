@@ -2,55 +2,61 @@
 
 ## Installation
 
-midi-zoner is an [Electron](https://www.electronjs.org/) application. Build it from source:
-
+midi-zoner is an [Electron](https://www.electronjs.org/) application. The releases page only has an old version (1.2.0 from 2020), so build the current one from source. You need [Node.js](https://nodejs.org/) (current LTS) and npm:
 
 ```bash
 git clone https://github.com/privatepublic-de/midi-zoner.git
 cd midi-zoner
 npm install
-npm start          # run in development mode
+npm start          # build and run
 ```
 
-To build a distributable:
+To build an app you can start without a terminal:
 
 ```bash
 npm run build:mac      # macOS DMG
 npm run build:win      # Windows portable exe
 npm run build:linux    # Linux AppImage
+npm run pack:osx:arm   # macOS .app for Apple silicon, no DMG
 ```
+
+Built files are placed in `dist/`.
+
+midi-zoner runs once per computer: starting it again just brings the open window to the front.
 
 ## First Launch
 
-On first launch you will see an empty zone list. midi-zoner automatically saves your session to browser localStorage, so everything is restored the next time you open it.
-
-### Connect your MIDI devices
-
-Make sure your MIDI input and output devices are connected before launching. If you plug in a device after launch, the port selector dropdowns will flash briefly to indicate the change — just re-select the device.
+On first launch the window shows an empty zone list with **+ Add zone**. Everything you do is saved automatically and restored the next time you open midi-zoner.
 
 ### Select a MIDI input
 
-Click the **In:** selector in the toolbar and choose your master keyboard or controller. You can select multiple input devices simultaneously by clicking the selector again. Optionally restrict to a specific MIDI channel (default: all channels).
+Open **Setup** (top left) and click the field next to **In**. A window lists all MIDI inputs: tick the ones you play from (several at once is fine) and pick a channel for each, or leave it at all channels. The input you chose is shown next to **Setup** in the top bar.
+
+The same window has **Manage MIDI ports**, where you can hide ports you never use so they don't clutter the selectors. Ports a zone or the clock uses can't be hidden.
 
 ### Select a clock source
 
-The arpeggiator and sequencer need a clock signal. Set **Clock** to **INTERNAL** to use midi-zoner's built-in clock, then set a BPM and press **Start** (or press `Space`).
+The arpeggiator, sequencer and takes need a running clock. Under **Setup → Clock from**, choose **midi-zoner internal**, set the **BPM** in the top bar and press **Start** (or `Space`).
 
-If you have an external device sending MIDI clock, select it from the **Clock** dropdown instead.
+If another device sends MIDI clock, choose it under **Clock from** instead; it then decides tempo and start/stop. See [[Clock and Sync]].
 
-## Adding Your First Zone
+## Your First Zone
 
-1. Click **+ Add zone** in the bottom toolbar, or use the small, dim add button that appears at the end of the zone list.
-2. A new zone appears with a random color.
-3. Click the I/O routing display in the zone header to open the routing popup.
-4. Select your **output device** and **MIDI channel**.
-5. The zone is now ready — notes from your input will be routed to that output.
+1. Click **+ Add zone**.
+2. A new zone appears, in the next color.
+3. Click the output field in the zone's header (it reads **No output** in red at first) to open the routing popup.
+4. Choose the **output device** and **MIDI channel** under **Out**.
+5. Play: notes from your input now go to that output.
+
+Add more zones the same way and give each a different key range or channel to split your keyboard. See [[Zones]] for everything a zone can do.
 
 ## Basic Zone Setup
 
-- **Note range**: drag across the piano-roll bar to set which notes this zone responds to. Upper half adjusts the low note, lower half adjusts the high note. `Shift`+click snaps to octave boundaries.
-- **Octave transpose**: use the **Oct** control to shift the output up or down by up to 3 octaves.
-- **Enable/mute**: the **R** button on the zone header enables or mutes the zone.
-- **Solo**: click **S** to solo a zone (all others mute). Double-click **S** for exclusive solo.
+- **Key range**: hover over the keyboard strip at the bottom of the card. The nearer end of the range follows the mouse; click to set it. `Shift` snaps to octaves, double-click resets to the full keyboard.
+- **Oct**: shifts what the zone sends by −3 to +3 octaves.
+- **M** mutes the zone, **S** solos it (double-click **S**: solo only this zone).
+- **Seq**, **Arp** and **CC** switch on the sequencer, the arpeggiator and the controller panel.
 
-From here, explore [[Zones]] for all zone settings, or [[Arpeggiator]] and [[Sequencer]] to add rhythm and melody.
+## Devices Coming and Going
+
+You can plug in and unplug MIDI devices while midi-zoner runs. A short message tells you which device appeared or disappeared, and zones that used it show their output in red with a ⚠ until it is back. If your computer gives a device a new port after a restart, midi-zoner finds it again by its name.
