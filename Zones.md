@@ -1,6 +1,6 @@
 # Zones
 
-A zone takes what you play in its key range and sends it to one output device and channel. Each zone can transpose and filter what it sends, and has its own arpeggiator, step sequencer, takes and controller panel.
+A zone takes what you play in its key range and sends it to one output device and channel. Each zone can transpose what it sends and choose what passes, and has its own arpeggiator, step sequencer, takes and controller panel.
 
 ![A zone card](images/scr/single-zone.png)
 
@@ -72,32 +72,43 @@ Below the keyboard strip:
 
 Transposes what the zone sends by −3 to +3 octaves. The chosen octave's number is bright.
 
-### Filters
+### Thru
 
-![Filters](images/scr/zone-settings.png)
+![Thru](images/scr/zone-settings.png)
 
-Choose which messages pass to the output (lit = passed):
+What passes from your keyboard to the output, and what happens to velocity. A dot on **Thru** shows that something is set differently from a new zone.
+
+**Pass** (lit = passed):
 
 | Control | Description |
 |---|---|
-| **Pitch Bend** | Pitch bend |
+| **Bend** | Pitch bend |
 | **Wheel** | Mod wheel (CC 1) |
 | **Sustain** | Sustain pedal (CC 64) |
 | **CC** | All other control changes |
-| **Aftertouch > MW** | Turns channel aftertouch into mod wheel |
 | **Program** | Program changes |
-| **Fixed Vel** | Every note-on gets this velocity (1–127) |
-| **Vel%** | Scales note-on velocity (0–200 %; 100 % = unchanged) |
+| **AT→MW** | Turns channel aftertouch into mod wheel |
 
-Fixed Vel and Vel% change note-ons only; release velocity passes as it came.
+A new zone passes everything except CC and program changes.
+
+**Velocity**:
+
+| Control | Description |
+|---|---|
+| **Fixed** | Every note-on gets this velocity (1–127) |
+| **Scale** | Scales note-on velocity (0–200 %; 100 % = unchanged) |
+
+Fixed and Scale change note-ons only; release velocity passes as it came.
 
 ### Program
 
-Program number (1–128), sent when you change it, with optional **Bank MSB** and **LSB** before it. Clear a field to stop sending it.
+The zone's program number (1–128), with optional **Bank MSB** and **LSB** sent before it. The **Program** chip shows the number when one is set.
 
-### Sustain
+The program is sent when you press `Enter`, leave the field, or step with the arrow keys or the +/− buttons, so you can step through a synth's sounds. Typing alone sends nothing, so typing 112 doesn't play programs 1 and 11 on the way. **Send** sends program and bank again, for example after you changed the sound on the synth itself. A cleared field sends nothing. The program also goes out when a scene loads and when the output device connects.
 
-Sends sustain on to the output, for latching sustain on a synth without a pedal.
+### Pedal
+
+Holds the sustain pedal down on the output (CC 64) until you press it again, for synths without a pedal or a drone under your playing. It is lit while down. Undo keeps it down; deleting the zone, loading a scene or **Panic** lets go. It isn't saved with the scene.
 
 ### Swing
 
@@ -116,4 +127,4 @@ With the clock stopped, everything switches at once.
 
 ## Arrangements
 
-Most zone settings are stored per arrangement: mute, solo, octave, filters, velocity, arpeggiator, sequence, swing, takes. The zone's output, input, key range, controllers, name and color are the same in all four. See [[Arrangements]].
+Most zone settings are stored per arrangement: mute, solo, octave, Thru (what passes, velocity), arpeggiator, sequence, swing, takes. The zone's output, input, key range, program, controllers, name and color are the same in all four. See [[Arrangements]].

@@ -15,7 +15,7 @@ It is made for jamming: while the clock runs, everything you play is recorded as
 ## Contents
 
 - **[[Getting Started]]**: installation, first launch, your first zone
-- **[[Zones]]**: key range, mute/solo, routing, filters, velocity, program change, swing
+- **[[Zones]]**: key range, mute/solo, routing, Thru (what passes, velocity), program change, sustain pedal, swing
 - **[[Arpeggiator]]**: directions, strum, hold and transpose, euclidean patterns, ratchet
 - **[[Sequencer]]**: melodic and drum modes, step settings, conditions, piano roll, parameter locks
 - **[[Arrangements]]**: A/B/C/D, quantized switching, meters

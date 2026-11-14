@@ -36,7 +36,7 @@ Click a track to select it (an amber frame). The **dock** at the bottom shows th
 | **Sequencer** | The zone's sequencer, grid and step settings side by side |
 | **Arp** | The arpeggiator |
 | **Controllers** | The controller panel |
-| **Track** | Octave, filters, program, key range, and the list of takes |
+| **Track** | Octave, Thru, Program, Pedal, key range, and the list of takes |
 | **Notes** | The note editor for a take (see [Editing notes](#editing-notes)) |
 
 A dimmed tab means the feature is off for that zone; opening it offers **Turn on**. **Seq** and **Arp** in a track header switch the feature and open its tab, **CC** opens the Controllers tab. Drag the top edge of the dock to make it taller (double-click resets), and fold it with the chevron on the right.

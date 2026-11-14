@@ -8,7 +8,7 @@ Per zone:
 
 - Mute and solo
 - Octave
-- Filters, fixed velocity and velocity scaling
+- Thru: what passes, fixed velocity and velocity scaling
 - All arpeggiator settings (direction, rate, octaves, pattern, hold, ratchet, taper) and swing
 - The whole sequence (steps, length, division, drum lanes, parameter locks)
 - The kept takes (each arrangement has its own song, see [[Track View and Takes|Track-View-and-Takes]]) and whether **Trk** plays them
@@ -22,6 +22,7 @@ The same in all four arrangements:
 
 - Output port and channel, input routing, MPE settings
 - Key range
+- Program and bank
 - Controllers
 - Name and color
 

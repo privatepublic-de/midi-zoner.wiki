@@ -21,7 +21,7 @@ For a synth without MPE. Everything is merged onto the zone's channel; bend, sli
 
 - **Bend: keys ± → synth ±**: the keyboard's bend range and the synth's pitch bend range, in semitones.
 - **Pressure**:
-  - **Channel AT**: the pressure of the last key held, as channel aftertouch. **from** sets a threshold (0–120, default 80): pressure below it counts as none, like the dead zone of an aftertouch keyboard, because just playing a Seaboard key already reads 50–100. With **Aftertouch > MW** in the zone's filters it becomes mod wheel.
+  - **Channel AT**: the pressure of the last key held, as channel aftertouch. **from** sets a threshold (0–120, default 80): pressure below it counts as none, like the dead zone of an aftertouch keyboard, because just playing a Seaboard key already reads 50–100. With **AT→MW** in the zone's Thru settings it becomes mod wheel.
   - **Poly AT**: each held key's pressure as polyphonic aftertouch on its own note, for synths that take it.
 - **Slide** (moving your finger up and down the key) plays the zone's controllers that are learned to CC 74, like a hardware knob. Learn it in the [[CC Controllers]] editor by sliding on a key. Without such a controller slide isn't sent (CC 74 is the filter cutoff on many synths).
 
