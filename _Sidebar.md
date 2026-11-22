@@ -6,6 +6,8 @@
 - [[Sequencer]]
 - [[Arrangements]]
 - [[Track View and Takes|Track-View-and-Takes]]
+- [[Looper]]
+- [[Chords Zones|Chords-Zones]]
 - [[CC Controllers]]
 - [[Clock and Sync]]
 - [[MPE]]
