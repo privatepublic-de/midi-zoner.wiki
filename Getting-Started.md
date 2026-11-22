@@ -2,7 +2,7 @@
 
 ## Installation
 
-midi-zoner is an [Electron](https://www.electronjs.org/) application. The releases page only has 1.2.0 from 2020, which lacks most of what this manual describes. Until 2.0.0 is out, build the current version from source. You need [Node.js](https://nodejs.org/) (current LTS) and npm:
+midi-zoner is an [Electron](https://www.electronjs.org/) application. There are no ready-made downloads, so you build it from source. You need [Node.js](https://nodejs.org/) (current LTS) and npm:
 
 ```bash
 git clone https://github.com/privatepublic-de/midi-zoner.git

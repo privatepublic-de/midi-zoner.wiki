@@ -104,4 +104,4 @@ Mutes and sequencer switches from the keyboard wait for **At next bar** like cli
 
 ## Download
 
-The next release, 2.0.0, will be the first with what this manual describes. Until it is out, the [releases page](https://github.com/privatepublic-de/midi-zoner/releases) only has 1.2.0 from 2020. It has zones, the arpeggiator and controllers, but lacks most of the rest (track view, takes, the looper, chords zones, device presets, MPE, metronome, meters and more). To use the current version, build it from source (see [[Getting Started]]).
+There are no ready-made downloads. You build midi-zoner from source. It takes a few minutes once Node.js is installed. See [[Getting Started]].
